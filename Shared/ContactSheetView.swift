@@ -19,29 +19,20 @@ struct ContactSheetView: View {
         GeometryReader { proxy in
             let films = Film.allCases.filter { $0 != .original }
             let fitted = GridLayout.fit(count: films.count, in: proxy.size, aspect: model.aspect, spacing: 2)
-            Group {
-                if columns == 0 {
-                    grid(films, columns: fitted.columns, cell: fitted.cell)
-                        .frame(width: proxy.size.width, height: proxy.size.height)
-                } else {
-                    let width = (proxy.size.width - 2 * CGFloat(columns - 1)) / CGFloat(columns)
-                    ScrollView {
-                        grid(Film.allCases, columns: columns,
-                             cell: CGSize(width: width, height: width / model.aspect))
-                    }
-                }
-            }
+            let width = (proxy.size.width - 2 * CGFloat(max(columns, 1) - 1)) / CGFloat(max(columns, 1))
+            let cell = columns == 0 ? fitted.cell : CGSize(width: width, height: width / model.aspect)
+            let shown = columns == 0 ? films : Film.allCases
+            // Reading the images here makes the grid update as each one is rendered.
+            let images = model.thumbnails.merging(model.detailed) { _, sharper in sharper }
+            // The whole screen zooms like one photo, to compare the same detail across films.
+            ZoomableFilmGrid(layout: .init(columns: columns == 0 ? fitted.columns : columns, cell: cell,
+                                           fitsScreen: columns == 0, films: shown),
+                             images: images, photoNumber: model.photoNumber,
+                             onZoom: sharpen, onSelect: { selected = $0 })
+            .frame(width: proxy.size.width, height: proxy.size.height)
             .onChange(of: fitted.columns, initial: true) { _, new in autoColumns = new }
         }
         .contentShape(Rectangle())
-        // Spread to enlarge, pinch to shrink, as in Photos.
-        .simultaneousGesture(MagnifyGesture().onEnded { value in
-            if value.magnification > 1.15 {
-                resize(-1)
-            } else if value.magnification < 0.87 {
-                resize(1)
-            }
-        })
         .gesture(ColumnSwipeGesture(onSwipe: slide))
         .overlay(alignment: .top) {
             if showsOption {
@@ -86,10 +77,9 @@ struct ContactSheetView: View {
         }
     }
 
-    private func grid(_ films: [Film], columns: Int, cell: CGSize) -> some View {
-        LazyVGrid(columns: Array(repeating: GridItem(.fixed(cell.width), spacing: 2), count: columns), spacing: 2) {
-            ForEach(films) { button($0, size: cell) }
-        }
+    private func sharpen() {
+        // The share extension has much less memory than the app.
+        Task { await model.loadDetail(maxPixel: allowsRecipes ? 1200 : 800) }
     }
 
     private static func optionTitle(_ count: Int) -> String {
@@ -109,38 +99,6 @@ struct ContactSheetView: View {
     private func resize(_ step: Int) {
         let current = columns == 0 ? autoColumns : columns
         columns = min(max(current + step, Self.columnRange.lowerBound), Self.columnRange.upperBound)
-    }
-
-    private func button(_ film: Film, size: CGSize) -> some View {
-        Button { selected = film } label: { cell(film) }
-            .buttonStyle(PressStyle())
-            .frame(width: size.width, height: size.height)
-            .accessibilityLabel("\(film.name). \(film.summary)")
-            .accessibilityIdentifier("film-\(film.rawValue)")
-    }
-
-    private func cell(_ film: Film) -> some View {
-        ZStack {
-            if let image = model.thumbnails[film] {
-                Image(uiImage: image).resizable().scaledToFit()
-            } else if model.errorMessage == nil {
-                ProgressView()
-            }
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .overlay(alignment: .bottom) {
-            // A dark strip keeps the name readable on any photo.
-            Text(film.name)
-                .font(.caption2.weight(.semibold))
-                .foregroundStyle(.white)
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
-                .padding(.horizontal, 4)
-                .frame(maxWidth: .infinity)
-                .background(.black.opacity(0.55))
-        }
-        .contentShape(Rectangle())
     }
 }
 

@@ -72,7 +72,7 @@ struct HomeView: View {
         }
         #if DEBUG
         .task {
-            if ProcessInfo.processInfo.arguments.contains("-sample") { await model.load(SamplePhoto.data()) }
+            if ProcessInfo.processInfo.arguments.contains("-sample") { await model.load(SamplePhoto.data(portrait: ProcessInfo.processInfo.arguments.contains("-portrait"))) }
         }
         #endif
     }

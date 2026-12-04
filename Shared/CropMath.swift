@@ -30,17 +30,19 @@ enum CropMath {
                width: rect.width, height: rect.height)
     }
 
-    /// Zooming into the photo shrinks the crop around its center; the shape does not change.
-    static func zoomed(_ rect: CGRect, by scale: CGFloat) -> CGRect {
+    /// Zooming into the photo shrinks the crop; the shape does not change.
+    /// - Parameter anchor: the photo point that stays in place, such as between two fingers; nil is the center.
+    static func zoomed(_ rect: CGRect, by scale: CGFloat, anchor: CGPoint? = nil) -> CGRect {
         guard scale > 0 else { return rect }
         // The largest and smallest factors that keep the crop inside the photo and not too small.
         let grow = min(1 / rect.width, 1 / rect.height)
         let shrink = min(1, minSide / min(rect.width, rect.height))
         let factor = min(max(1 / scale, shrink), grow)
         let size = CGSize(width: rect.width * factor, height: rect.height * factor)
-        let centered = CGRect(x: rect.midX - size.width / 2, y: rect.midY - size.height / 2,
-                              width: size.width, height: size.height)
-        return moved(centered, dx: 0, dy: 0)
+        let fixed = anchor ?? CGPoint(x: rect.midX, y: rect.midY)
+        let zoomed = CGRect(x: fixed.x - (fixed.x - rect.minX) * factor, y: fixed.y - (fixed.y - rect.minY) * factor,
+                            width: size.width, height: size.height)
+        return moved(zoomed, dx: 0, dy: 0)
     }
 
     /// Drags one corner while the opposite corner stays put. A non-nil ratio keeps the pixel aspect.

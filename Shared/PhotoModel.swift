@@ -7,6 +7,11 @@ import UIKit
 final class PhotoModel {
     private(set) var data: Data?
     private(set) var thumbnails: [Film: UIImage] = [:]
+    /// Sharper copies, made only once the user zooms into the film grid.
+    private(set) var detailed: [Film: UIImage] = [:]
+    /// Counts loaded photos, so views can tell one photo from the next.
+    private(set) var photoNumber = 0
+    private var detailRequested = false
     private(set) var aspect: CGFloat = 1
     private(set) var isLoading = false
     var errorMessage: String?
@@ -22,6 +27,9 @@ final class PhotoModel {
             guard current == generation else { return }
             self.data = data
             thumbnails = [:]
+            detailed = [:]
+            detailRequested = false
+            photoNumber = current
             aspect = input.extent.width / input.extent.height
             for film in Film.allCases {
                 let image = try await FilmRenderer.shared.render(input, film: film)
@@ -33,6 +41,20 @@ final class PhotoModel {
             errorMessage = error.localizedDescription
         }
         isLoading = false
+    }
+
+    /// - Parameter maxPixel: longer side of each copy; fourteen of these stay in memory.
+    func loadDetail(maxPixel: Int) async {
+        guard !detailRequested, let data else { return }
+        detailRequested = true
+        let current = generation
+        // The small copies stay on screen if this fails, so there is nothing to report.
+        guard let input = try? await FilmRenderer.shared.downsample(data, maxPixel: maxPixel) else { return }
+        for film in Film.allCases {
+            let image = try? await FilmRenderer.shared.render(input, film: film)
+            guard current == generation else { return }
+            detailed[film] = image
+        }
     }
 
     func fail(_ error: Error) {

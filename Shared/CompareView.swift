@@ -162,18 +162,21 @@ struct CompareView: View {
         ToolbarItemGroup(placement: .bottomBar) {
             Button("Previous film", systemImage: "chevron.left") { step(-1) }
                 .keyboardShortcut(.leftArrow, modifiers: [])
+                .disabled(film == Self.films.first)
             Spacer()
             Button("Edit", systemImage: "slider.horizontal.3") { adjusting = true }
             Spacer()
             Button("Next film", systemImage: "chevron.right") { step(1) }
                 .keyboardShortcut(.rightArrow, modifiers: [])
+                .disabled(film == Self.films.last)
         }
     }
 
     private func step(_ offset: Int) {
         let all = Self.films
         let index = all.firstIndex(of: film)!
-        film = all[(index + offset + all.count) % all.count]
+        // The list has two ends; it does not wrap around.
+        film = all[min(max(index + offset, 0), all.count - 1)]
     }
 
     private func save() {

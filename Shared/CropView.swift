@@ -42,7 +42,9 @@ struct CropView: View {
     @State private var dragStart: CGRect?
     /// Finger travel already used up when the current drag baseline was taken.
     @State private var dragBase = CGSize.zero
-    @State private var pinchStart: CGRect?
+    @State private var pinching = false
+    /// A drag that began on a corner handle resizes the frame and must not also move the photo.
+    @State private var panBlocked = false
     /// Where the photo sits while a corner is dragged, so it does not rescale under the finger.
     @State private var frozenPhoto: CGRect?
     /// Photo size at the start of a drag, used to turn finger travel into unit coordinates.
@@ -71,11 +73,9 @@ struct CropView: View {
                         .onChange(of: proxy.size, initial: true) { _, size in canvasSize = size }
                 }
                 .contentShape(Rectangle())
-                // Dragging anywhere moves the photo, so the crop moves the opposite way.
-                .gesture(drag { start, move, photo in
-                    CropMath.moved(start, dx: -move.width / photo.width, dy: -move.height / photo.height)
-                })
-                .simultaneousGesture(pinch)
+                // As in Photos, one gesture can zoom and move the photo at the same time.
+                .gesture(PhotoPan(onChange: pan))
+                .gesture(PhotoPinch(onChange: pinch))
                 .accessibilityElement()
                 .accessibilityLabel("Photo to crop")
                 .accessibilityHint("Pinch to zoom and drag to position")
@@ -122,18 +122,33 @@ struct CropView: View {
                       width: photo.width, height: photo.height)
     }
 
-    private var pinch: some Gesture {
-        MagnifyGesture()
-            .onChanged { value in
-                let start = pinchStart ?? rect
-                pinchStart = start
-                // A finger that was dragging starts over after the pinch.
-                dragStart = nil
-                dragPhoto = nil
-                frozenPhoto = nil
-                rect = CropMath.zoomed(start, by: value.magnification)
-            }
-            .onEnded { _ in pinchStart = nil }
+    /// Moves the photo by the finger travel since the last call, so the crop moves the opposite way.
+    private func pan(_ state: UIGestureRecognizer.State, _ start: CGPoint, _ delta: CGSize) {
+        guard canvasSize != .zero else { return }
+        let photo = photoPlacement(in: canvasSize)
+        if state == .began { panBlocked = isOnHandle(start, photo: photo) }
+        guard !panBlocked, state == .began || state == .changed, photo.width > 0, photo.height > 0 else { return }
+        rect = CropMath.moved(rect, dx: -delta.width / photo.width, dy: -delta.height / photo.height)
+    }
+
+    /// Zooms by the change since the last call, keeping the point between the fingers in place.
+    private func pinch(_ state: UIGestureRecognizer.State, _ location: CGPoint, _ scale: CGFloat) {
+        pinching = state == .began || state == .changed
+        guard pinching, canvasSize != .zero else { return }
+        frozenPhoto = nil
+        let photo = photoPlacement(in: canvasSize)
+        rect = CropMath.zoomed(rect, by: scale, anchor: CGPoint(x: (location.x - photo.minX) / photo.width,
+                                                                y: (location.y - photo.minY) / photo.height))
+    }
+
+    private func isOnHandle(_ point: CGPoint, photo: CGRect) -> Bool {
+        guard preset == .free else { return false }
+        let frame = CGRect(x: photo.minX + rect.minX * photo.width, y: photo.minY + rect.minY * photo.height,
+                           width: rect.width * photo.width, height: rect.height * photo.height)
+        return CropMath.Corner.allCases.contains {
+            let corner = $0.point(of: frame)
+            return abs(point.x - corner.x) <= 22 && abs(point.y - corner.y) <= 22
+        }
     }
 
     private func canvas(_ available: CGSize) -> some View {
@@ -184,7 +199,7 @@ struct CropView: View {
                       _ update: @escaping (CGRect, CGSize, CGSize) -> CGRect) -> some Gesture {
         DragGesture(coordinateSpace: .global)
             .onChanged { value in
-                guard pinchStart == nil else { return }
+                guard !pinching else { return }
                 if dragStart == nil {
                     dragStart = rect
                     dragBase = value.translation
@@ -239,5 +254,55 @@ struct CropView: View {
     private func apply(_ item: Preset) {
         preset = item
         if let ratio { rect = CropMath.centered(ratio: ratio, imageAspect: imageAspect) }
+    }
+}
+
+/// One- or two-finger drag that keeps going while the photo is pinched.
+private struct PhotoPan: UIGestureRecognizerRepresentable {
+    /// State, where the drag began, and the travel since the previous call.
+    let onChange: (UIGestureRecognizer.State, CGPoint, CGSize) -> Void
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> SimultaneousGestures { SimultaneousGestures() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPanGestureRecognizer {
+        let pan = UIPanGestureRecognizer()
+        pan.maximumNumberOfTouches = 2
+        pan.delegate = context.coordinator
+        return pan
+    }
+
+    func handleUIGestureRecognizerAction(_ pan: UIPanGestureRecognizer, context: Context) {
+        let travel = pan.translation(in: pan.view)
+        let location = context.converter.localLocation
+        onChange(pan.state, CGPoint(x: location.x - travel.x, y: location.y - travel.y),
+                 CGSize(width: travel.x, height: travel.y))
+        pan.setTranslation(.zero, in: pan.view)
+    }
+}
+
+private struct PhotoPinch: UIGestureRecognizerRepresentable {
+    /// State, the point between the fingers, and the scale since the previous call.
+    let onChange: (UIGestureRecognizer.State, CGPoint, CGFloat) -> Void
+
+    func makeCoordinator(converter: CoordinateSpaceConverter) -> SimultaneousGestures { SimultaneousGestures() }
+
+    func makeUIGestureRecognizer(context: Context) -> UIPinchGestureRecognizer {
+        let pinch = UIPinchGestureRecognizer()
+        pinch.delegate = context.coordinator
+        return pinch
+    }
+
+    func handleUIGestureRecognizerAction(_ pinch: UIPinchGestureRecognizer, context: Context) {
+        onChange(pinch.state, context.converter.localLocation, pinch.scale)
+        pinch.scale = 1
+    }
+}
+
+private final class SimultaneousGestures: NSObject, UIGestureRecognizerDelegate {
+    func gestureRecognizer(_ gesture: UIGestureRecognizer,
+                           shouldRecognizeSimultaneouslyWith other: UIGestureRecognizer) -> Bool {
+        // Only with each other; corner handles and system gestures keep their own turn.
+        (gesture is UIPinchGestureRecognizer && other is UIPanGestureRecognizer)
+            || (gesture is UIPanGestureRecognizer && other is UIPinchGestureRecognizer)
     }
 }

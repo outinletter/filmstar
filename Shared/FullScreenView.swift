@@ -1,7 +1,7 @@
 import CoreImage
 import SwiftUI
 
-/// One photo on the whole screen. Swipe up to edit (info for the original), down to close, sideways to change film.
+/// One photo on the whole screen. Touch and hold to see the original, swipe up to edit (info for the original), down to close, sideways to change film.
 struct FullScreenView: View {
     let data: Data
     @Binding var film: Film
@@ -13,6 +13,9 @@ struct FullScreenView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var input: CIImage?
     @State private var shown: (film: Film, image: UIImage)?
+    /// Rendered ahead of time so holding the photo switches without a wait.
+    @State private var original: UIImage?
+    @State private var showsOriginal = false
     @State private var showsControls = true
     @State private var showsDetail = false
     @State private var showsInfo = false
@@ -32,8 +35,9 @@ struct FullScreenView: View {
         ZStack {
             Color.black.ignoresSafeArea()
             if let shown {
-                ZoomableImage(image: shown.image, reduceMotion: reduceMotion,
-                              onTap: { showsControls.toggle() }, onSwipe: handle, onDragDown: dragged)
+                ZoomableImage(image: showsOriginal ? original ?? shown.image : shown.image, reduceMotion: reduceMotion,
+                              onTap: { showsControls.toggle() }, onSwipe: handle, onDragDown: dragged,
+                              onHold: { showsOriginal = $0 })
                     .offset(y: reduceMotion ? 0 : dragDown)
                     .ignoresSafeArea()
                     .accessibilityElement()
@@ -54,6 +58,11 @@ struct FullScreenView: View {
         .task {
             do { input = try await FilmRenderer.shared.downsample(data, maxPixel: 2400) }
             catch { message = error.localizedDescription }
+        }
+        .task(id: Request(film: .original, adjustments: adjustments.framingOnly, ready: input != nil)) {
+            guard let input else { return }
+            original = try? await FilmRenderer.shared.render(input, film: .original,
+                                                             adjustments: adjustments.framingOnly)
         }
         .task(id: Request(film: film, adjustments: effective, ready: input != nil)) {
             guard let input else { return }
@@ -85,7 +94,7 @@ struct FullScreenView: View {
                 .accessibilityLabel("Close")
                 .keyboardShortcut(.cancelAction)
             Spacer()
-            Text(film.name)
+            Text(showsOriginal ? Film.original.name : film.name)
                 .font(.headline)
                 .padding(.horizontal, 12)
                 .padding(.vertical, 6)
@@ -104,12 +113,16 @@ struct FullScreenView: View {
             Button { step(-1) } label: { icon("chevron.left") }
                 .accessibilityLabel("Previous film")
                 .keyboardShortcut(.leftArrow, modifiers: [])
+                .disabled(film == Film.allCases.first)
+                .opacity(film == Film.allCases.first ? 0.35 : 1)
             Spacer()
             detailButton
             Spacer()
             Button { step(1) } label: { icon("chevron.right") }
                 .accessibilityLabel("Next film")
                 .keyboardShortcut(.rightArrow, modifiers: [])
+                .disabled(film == Film.allCases.last)
+                .opacity(film == Film.allCases.last ? 0.35 : 1)
         }
         .foregroundStyle(.primary)
         .padding(.horizontal)
@@ -161,6 +174,7 @@ struct FullScreenView: View {
     private func step(_ offset: Int) {
         let all = Film.allCases
         let index = all.firstIndex(of: film)!
-        film = all[(index + offset + all.count) % all.count]
+        // The list has two ends; it does not wrap around.
+        film = all[min(max(index + offset, 0), all.count - 1)]
     }
 }

@@ -3,12 +3,14 @@ import UIKit
 
 /// A drawn scene used by UI tests and screenshots, so no real photo is needed.
 enum SamplePhoto {
-    static func data() -> Data {
-        let size = CGSize(width: 1200, height: 800)
+    static func data(portrait: Bool = false) -> Data {
+        let size = portrait ? CGSize(width: 2400, height: 3600) : CGSize(width: 1200, height: 800)
         let format = UIGraphicsImageRendererFormat()
         format.scale = 1
         return UIGraphicsImageRenderer(size: size, format: format).jpegData(withCompressionQuality: 0.9) { context in
             let cg = context.cgContext
+            // The scene is drawn for 1200×800 and stretched to other shapes.
+            cg.scaleBy(x: size.width / 1200, y: size.height / 800)
             let colors = [UIColor(red: 0.2, green: 0.4, blue: 0.75, alpha: 1).cgColor,
                           UIColor(red: 0.98, green: 0.72, blue: 0.4, alpha: 1).cgColor]
             let sky = CGGradient(colorsSpace: nil, colors: colors as CFArray, locations: nil)!
