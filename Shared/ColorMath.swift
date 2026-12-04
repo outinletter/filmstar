@@ -1,0 +1,96 @@
+import Foundation
+import simd
+
+/// Pure per-pixel color math used to build lookup tables.
+enum ColorMath {
+    static let luma = SIMD3<Float>(0.2126, 0.7152, 0.0722)
+
+    static func apply(_ input: SIMD3<Float>, film: Film, adjustments a: Adjustments) -> SIMD3<Float> {
+        var c = input
+        c.x *= 1 + Float(a.wbRed) * 0.018
+        c.z *= 1 + Float(a.wbBlue) * 0.018
+        c = simd_clamp(c, .zero, .one)
+        if film != .original { c = grade(c, film.look) }
+        c = chrome(c, warm: a.colorChrome, blue: a.chromeBlue)
+        return simd_clamp(c, .zero, .one)
+    }
+
+    private static func grade(_ input: SIMD3<Float>, _ look: FilmLook) -> SIMD3<Float> {
+        var c = input
+        if let weights = look.mono {
+            c = SIMD3(repeating: simd_dot(c, weights))
+        } else {
+            c = adjustHues(c, look.bands)
+            let y = simd_dot(c, luma)
+            c = simd_clamp(SIMD3(repeating: y) + (c - SIMD3(repeating: y)) * look.saturation, .zero, .one)
+        }
+        for i in 0..<3 {
+            var v = pow(c[i], look.gamma)
+            let s = v * v * (3 - 2 * v)
+            v += (s - v) * look.contrast
+            c[i] = look.blackLift + min(max(v, 0), 1) * (1 - look.blackLift - look.whiteRoll)
+        }
+        let y = simd_dot(c, luma)
+        let shadow = (1 - y) * (1 - y)
+        c += look.shadowTint * shadow + look.highlightTint * (y * y)
+        return simd_clamp(c, .zero, .one)
+    }
+
+    /// Shifts, saturates and brightens each hue range, blending between neighbors so no steps show.
+    private static func adjustHues(_ input: SIMD3<Float>, _ bands: [HueBand: HueAdjustment]) -> SIMD3<Float> {
+        let high = input.max(), range = high - input.min()
+        guard !bands.isEmpty, range > 0 else { return input }
+        var hue: Float = if high == input.x { (input.y - input.z) / range }
+            else if high == input.y { (input.z - input.x) / range + 2 }
+            else { (input.x - input.y) / range + 4 }
+        hue = (hue * 60 + 360).truncatingRemainder(dividingBy: 360)
+
+        let all = HueBand.allCases
+        let index = all.lastIndex { hue >= $0.rawValue } ?? all.count - 1
+        let next = (index + 1) % all.count
+        let end = next == 0 ? 360 : all[next].rawValue
+        let t = (hue - all[index].rawValue) / (end - all[index].rawValue)
+        let from = bands[all[index]] ?? HueAdjustment(), to = bands[all[next]] ?? HueAdjustment()
+        func mix(_ a: Float, _ b: Float) -> Float { a + (b - a) * t }
+
+        let saturation = range / high
+        let weight = min(1, saturation * 2.5) // grays stay untouched
+        let newHue = (hue + mix(from.hue, to.hue) * weight + 360).truncatingRemainder(dividingBy: 360)
+        let newSaturation = min(1, saturation * (1 + (mix(from.saturation, to.saturation) - 1) * weight))
+        let value = min(1, high * (1 + (mix(from.luminance, to.luminance) - 1) * weight))
+        func channel(_ n: Float) -> Float {
+            let k = (n + newHue / 60).truncatingRemainder(dividingBy: 6)
+            return value - value * newSaturation * max(0, min(k, 4 - k, 1))
+        }
+        return SIMD3(channel(5), channel(3), channel(1))
+    }
+
+    /// Deepens saturated colors so detail is not lost.
+    private static func chrome(_ input: SIMD3<Float>, warm: Int, blue: Int) -> SIMD3<Float> {
+        let sat = input.max() - input.min()
+        var c = input
+        if warm > 0, max(c.x, c.y) >= c.z {
+            c *= 1 - sat * sat * 0.018 * Float(warm)
+        }
+        if blue > 0, input.z > max(input.x, input.y) {
+            let k = (input.z - max(input.x, input.y)) * 0.028 * Float(blue)
+            c *= SIMD3(1 - k * 1.4, 1 - k, 1 - k * 0.3)
+        }
+        return c
+    }
+
+    static func cube(film: Film, adjustments: Adjustments, size: Int = 32) -> Data {
+        var values = [Float]()
+        values.reserveCapacity(size * size * size * 4)
+        let step = 1 / Float(size - 1)
+        for b in 0..<size {
+            for g in 0..<size {
+                for r in 0..<size {
+                    let out = apply(SIMD3(Float(r), Float(g), Float(b)) * step, film: film, adjustments: adjustments)
+                    values.append(contentsOf: [out.x, out.y, out.z, 1])
+                }
+            }
+        }
+        return values.withUnsafeBufferPointer { Data(buffer: $0) }
+    }
+}

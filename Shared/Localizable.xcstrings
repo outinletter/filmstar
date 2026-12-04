@@ -1,0 +1,876 @@
+{
+ "sourceLanguage": "en",
+ "version": "1.0",
+ "strings": {
+  "Original": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "원본"
+     }
+    }
+   }
+  },
+  "Your photo without any effect.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "효과를 적용하지 않은 사진입니다."
+     }
+    }
+   }
+  },
+  "Neutral, standard color for any subject.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "어떤 피사체에도 어울리는 자연스러운 표준 색감."
+     }
+    }
+   }
+  },
+  "Vivid color and strong contrast for landscapes.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "풍경에 어울리는 선명한 색과 강한 대비."
+     }
+    }
+   }
+  },
+  "Bright, gentle tones for portraits.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "인물에 어울리는 밝고 부드러운 톤."
+     }
+    }
+   }
+  },
+  "Sunny yellow warmth with light, open tones.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "햇살 같은 노란 온기와 밝고 가벼운 톤."
+     }
+    }
+   }
+  },
+  "Lifted blacks and pale color like an aged print.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "바랜 인화지처럼 옅은 색과 뜬 블랙."
+     }
+    }
+   }
+  },
+  "Punchy black and white with heavy grain.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "강한 대비와 거친 입자의 흑백."
+     }
+    }
+   }
+  },
+  "Muted color and firm shadows, documentary style.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "낮은 채도와 단단한 섀도우의 다큐멘터리 느낌."
+     }
+    }
+   }
+  },
+  "High contrast, restrained color and deep shadows.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "높은 대비, 절제된 색, 깊은 섀도우."
+     }
+    }
+   }
+  },
+  "Warm highlights like an old photo album.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "오래된 사진첩 같은 따뜻한 하이라이트."
+     }
+    }
+   }
+  },
+  "Low saturation, soft cinematic tones.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "낮은 채도의 부드러운 영화 톤."
+     }
+    }
+   }
+  },
+  "Very low saturation with high contrast.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "아주 낮은 채도와 높은 명암."
+     }
+    }
+   }
+  },
+  "Fine black and white with rich shadow detail.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "섀도우 디테일이 풍부한 고운 흑백."
+     }
+    }
+   }
+  },
+  "Standard black and white.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "표준 흑백."
+     }
+    }
+   }
+  },
+  "Warm brown monochrome.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "따뜻한 갈색 단색."
+     }
+    }
+   }
+  },
+  "Off": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "끔"
+     }
+    }
+   }
+  },
+  "This photo could not be opened. Try another photo.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진을 열 수 없습니다. 다른 사진을 선택해 주세요."
+     }
+    }
+   }
+  },
+  "The effect could not be applied. Try a smaller photo.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "효과를 적용할 수 없습니다. 더 작은 사진으로 시도해 주세요."
+     }
+    }
+   }
+  },
+  "Allow adding photos in Settings, then try again.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "설정에서 사진 추가를 허용한 뒤 다시 시도해 주세요."
+     }
+    }
+   }
+  },
+  "Film": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "필름"
+     }
+    }
+   }
+  },
+  "Grain": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "그레인 효과"
+     }
+    }
+   }
+  },
+  "Large grain": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "큰 입자"
+     }
+    }
+   }
+  },
+  "Reset": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "초기화"
+     }
+    }
+   }
+  },
+  "OK": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "확인"
+     }
+    }
+   }
+  },
+  "My recipes": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "내 레시피"
+     }
+    }
+   }
+  },
+  "Empty": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "비어 있음"
+     }
+    }
+   }
+  },
+  "Load": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "불러오기"
+     }
+    }
+   }
+  },
+  "Save here": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "여기에 저장"
+     }
+    }
+   }
+  },
+  "Close": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "닫기"
+     }
+    }
+   }
+  },
+  "Save to Photos": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진에 저장"
+     }
+    }
+   }
+  },
+  "Previous film": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "이전 필름"
+     }
+    }
+   }
+  },
+  "Next film": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "다음 필름"
+     }
+    }
+   }
+  },
+  "Saved to Photos.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진에 저장했습니다."
+     }
+    }
+   }
+  },
+  "Opening photo…": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진을 여는 중…"
+     }
+    }
+   }
+  },
+  "See every film at once": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "모든 필름 효과를 한눈에"
+     }
+    }
+   }
+  },
+  "Choose a photo here, or share one to FilmBoard from the Photos app.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진을 선택하거나, 사진 앱에서 FilmBoard로 공유하세요."
+     }
+    }
+   }
+  },
+  "Choose Photo": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진 선택"
+     }
+    }
+   }
+  },
+  "Done": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "완료"
+     }
+    }
+   }
+  },
+  "Tap a subject to keep only that one sharp.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "피사체를 탭하면 그것만 선명하게 남깁니다."
+     }
+    }
+   }
+  },
+  "Keep all subjects sharp": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "모든 피사체 선명하게"
+     }
+    }
+   }
+  },
+  "Pinch to zoom and drag to position": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "두 손가락으로 확대하고 끌어서 위치를 맞춥니다"
+     }
+    }
+   }
+  },
+  "Bokeh": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "보케"
+     }
+    }
+   }
+  },
+  "Finding the subject…": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "피사체를 찾는 중…"
+     }
+    }
+   }
+  },
+  "No subject was found, so the background cannot be blurred.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "피사체를 찾지 못해 배경을 흐리게 할 수 없습니다."
+     }
+    }
+   }
+  },
+  "Crop": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "자르기"
+     }
+    }
+   }
+  },
+  "Free": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "자유"
+     }
+    }
+   }
+  },
+  "Photo to crop": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "자를 사진"
+     }
+    }
+   }
+  },
+  "Crop area": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "자르기 영역"
+     }
+    }
+   }
+  },
+  "Switch portrait and landscape": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "세로·가로 전환"
+     }
+    }
+   }
+  },
+  "About": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "앱 정보"
+     }
+    }
+   }
+  },
+  "Privacy Policy": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "개인정보 처리방침"
+     }
+    }
+   }
+  },
+  "Version": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "버전"
+     }
+    }
+   }
+  },
+  "Photos are processed only on this device. Film looks are original approximations and are not affiliated with any camera or film maker.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진은 이 기기에서만 처리됩니다. 필름 효과는 자체 제작한 근사치이며 어떤 카메라·필름 제조사와도 관련이 없습니다."
+     }
+    }
+   }
+  },
+  "Deep Color": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "진한 색"
+     }
+    }
+   }
+  },
+  "Deep Blue": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "진한 파랑"
+     }
+    }
+   }
+  },
+  "Grid size": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "배열 크기"
+     }
+    }
+   }
+  },
+  "1 column": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "1열"
+     }
+    }
+   }
+  },
+  "Fit to screen": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "한 화면에 맞춤"
+     }
+    }
+   }
+  },
+  "%lld columns": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "%lld열"
+     }
+    }
+   }
+  },
+  "Larger": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "크게"
+     }
+    }
+   }
+  },
+  "Smaller": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "작게"
+     }
+    }
+   }
+  },
+  "Sharpness": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "선명도"
+     }
+    }
+   }
+  },
+  "WB Shift": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "WB 시프트"
+     }
+    }
+   }
+  },
+  "Grain size": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "입자 크기"
+     }
+    }
+   }
+  },
+  "Small grain": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "작은 입자"
+     }
+    }
+   }
+  },
+  "Touch and hold to see the original": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "길게 누르면 원본이 보입니다"
+     }
+    }
+   }
+  },
+  "Show original or edited": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "원본·편집본 전환"
+     }
+    }
+   }
+  },
+  "Recipe saved.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "레시피를 저장했습니다."
+     }
+    }
+   }
+  },
+  "Discard your adjustments?": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "조절한 내용을 버릴까요?"
+     }
+    }
+   }
+  },
+  "Discard changes": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "변경 내용 버리기"
+     }
+    }
+   }
+  },
+  "Keep editing": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "계속 편집"
+     }
+    }
+   }
+  },
+  "Something went wrong": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "문제가 발생했습니다"
+     }
+    }
+   }
+  },
+  "Open Settings": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "설정 열기"
+     }
+    }
+   }
+  },
+  "Date taken": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "촬영 일시"
+     }
+    }
+   }
+  },
+  "Dimensions": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "해상도"
+     }
+    }
+   }
+  },
+  "File size": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "파일 크기"
+     }
+    }
+   }
+  },
+  "Camera": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "카메라"
+     }
+    }
+   }
+  },
+  "Lens": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "렌즈"
+     }
+    }
+   }
+  },
+  "Exposure": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "노출"
+     }
+    }
+   }
+  },
+  "Photo Info": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진 정보"
+     }
+    }
+   }
+  },
+  "Show info": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "정보 보기"
+     }
+    }
+   }
+  },
+  "Edit": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "편집"
+     }
+    }
+   }
+  },
+  "Swipe up for info": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "위로 쓸어 올려 정보 보기"
+     }
+    }
+   }
+  },
+  "Swipe up to edit": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "위로 쓸어 올려 편집"
+     }
+    }
+   }
+  },
+  "Share": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "공유"
+     }
+    }
+   }
+  },
+  "Shows full screen": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "전체 화면으로 봅니다"
+     }
+    }
+   }
+  }
+ }
+}

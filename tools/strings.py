@@ -1,0 +1,57 @@
+import json
+ko = {
+ "Original":"원본","Your photo without any effect.":"효과를 적용하지 않은 사진입니다.",
+ "Neutral, standard color for any subject.":"어떤 피사체에도 어울리는 자연스러운 표준 색감.",
+ "Vivid color and strong contrast for landscapes.":"풍경에 어울리는 선명한 색과 강한 대비.",
+ "Bright, gentle tones for portraits.":"인물에 어울리는 밝고 부드러운 톤.",
+"Sunny yellow warmth with light, open tones.":"햇살 같은 노란 온기와 밝고 가벼운 톤.",
+"Lifted blacks and pale color like an aged print.":"바랜 인화지처럼 옅은 색과 뜬 블랙.",
+"Punchy black and white with heavy grain.":"강한 대비와 거친 입자의 흑백.",
+ "Muted color and firm shadows, documentary style.":"낮은 채도와 단단한 섀도우의 다큐멘터리 느낌.",
+    "High contrast, restrained color and deep shadows.":"높은 대비, 절제된 색, 깊은 섀도우.",
+ "Warm highlights like an old photo album.":"오래된 사진첩 같은 따뜻한 하이라이트.",
+ "Low saturation, soft cinematic tones.":"낮은 채도의 부드러운 영화 톤.",
+ "Very low saturation with high contrast.":"아주 낮은 채도와 높은 명암.",
+ "Fine black and white with rich shadow detail.":"섀도우 디테일이 풍부한 고운 흑백.",
+ "Standard black and white.":"표준 흑백.","Warm brown monochrome.":"따뜻한 갈색 단색.",
+ "Off":"끔",
+ "This photo could not be opened. Try another photo.":"사진을 열 수 없습니다. 다른 사진을 선택해 주세요.",
+ "The effect could not be applied. Try a smaller photo.":"효과를 적용할 수 없습니다. 더 작은 사진으로 시도해 주세요.",
+ "Allow adding photos in Settings, then try again.":"설정에서 사진 추가를 허용한 뒤 다시 시도해 주세요.",
+ "Film":"필름","Grain":"그레인 효과","Large grain":"큰 입자",
+ 
+ 
+ "Reset":"초기화","OK":"확인","My recipes":"내 레시피","Empty":"비어 있음",
+ "Load":"불러오기","Save here":"여기에 저장","Close":"닫기","Save to Photos":"사진에 저장",
+ "Previous film":"이전 필름","Next film":"다음 필름","Saved to Photos.":"사진에 저장했습니다.",
+ "Opening photo…":"사진을 여는 중…","See every film at once":"모든 필름 효과를 한눈에",
+ "Choose a photo here, or share one to FilmBoard from the Photos app.":"사진을 선택하거나, 사진 앱에서 FilmBoard로 공유하세요.",
+ "Choose Photo":"사진 선택","Done":"완료",
+ "Tap a subject to keep only that one sharp.":"피사체를 탭하면 그것만 선명하게 남깁니다.",
+ "Keep all subjects sharp":"모든 피사체 선명하게",
+ "Pinch to zoom and drag to position":"두 손가락으로 확대하고 끌어서 위치를 맞춥니다",
+ "Bokeh":"보케","Finding the subject…":"피사체를 찾는 중…",
+ "No subject was found, so the background cannot be blurred.":"피사체를 찾지 못해 배경을 흐리게 할 수 없습니다.",
+ "Crop":"자르기","Free":"자유","Photo to crop":"자를 사진","Crop area":"자르기 영역",
+ "Switch portrait and landscape":"세로·가로 전환",
+ "About":"앱 정보","Privacy Policy":"개인정보 처리방침","Version":"버전",
+ "Photos are processed only on this device. Film looks are original approximations and are not affiliated with any camera or film maker.":"사진은 이 기기에서만 처리됩니다. 필름 효과는 자체 제작한 근사치이며 어떤 카메라·필름 제조사와도 관련이 없습니다.",
+ "Deep Color":"진한 색","Deep Blue":"진한 파랑",
+ "Grid size":"배열 크기","1 column":"1열","Fit to screen":"한 화면에 맞춤","%lld columns":"%lld열","Larger":"크게","Smaller":"작게",
+ "Sharpness":"선명도","WB Shift":"WB 시프트","Grain size":"입자 크기","Small grain":"작은 입자",
+ "Touch and hold to see the original":"길게 누르면 원본이 보입니다","Show original or edited":"원본·편집본 전환",
+ "Recipe saved.":"레시피를 저장했습니다.","Discard your adjustments?":"조절한 내용을 버릴까요?",
+ "Discard changes":"변경 내용 버리기","Keep editing":"계속 편집","Something went wrong":"문제가 발생했습니다",
+ "Open Settings":"설정 열기","Date taken":"촬영 일시","Dimensions":"해상도","File size":"파일 크기","Camera":"카메라",
+ "Lens":"렌즈","Exposure":"노출","Photo Info":"사진 정보","Show info":"정보 보기","Edit":"편집",
+ "Swipe up for info":"위로 쓸어 올려 정보 보기","Swipe up to edit":"위로 쓸어 올려 편집",
+ "Share":"공유",
+ "Shows full screen":"전체 화면으로 봅니다",
+}
+catalog = {"sourceLanguage":"en","version":"1.0","strings":{
+ k:{"localizations":{"ko":{"stringUnit":{"state":"translated","value":v}}}} for k,v in ko.items()}}
+json.dump(catalog, open("Shared/Localizable.xcstrings","w"), ensure_ascii=False, indent=1)
+json.dump({"sourceLanguage":"en","version":"1.0","strings":{"NSPhotoLibraryAddUsageDescription":{"localizations":{
+ "en":{"stringUnit":{"state":"translated","value":"FilmBoard saves the film-styled photo you choose to your library."}},
+ "ko":{"stringUnit":{"state":"translated","value":"선택한 필름 효과를 적용한 사진을 사진 보관함에 저장하는 데 사용합니다."}}}}}},
+ open("Shared/InfoPlist.xcstrings","w"), ensure_ascii=False, indent=1)

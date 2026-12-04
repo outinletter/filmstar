@@ -1,0 +1,22 @@
+{
+ "sourceLanguage": "en",
+ "version": "1.0",
+ "strings": {
+  "NSPhotoLibraryAddUsageDescription": {
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "FilmBoard saves the film-styled photo you choose to your library."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "선택한 필름 효과를 적용한 사진을 사진 보관함에 저장하는 데 사용합니다."
+     }
+    }
+   }
+  }
+ }
+}
