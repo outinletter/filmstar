@@ -1,7 +1,7 @@
 # App Review Notes (paste into App Store Connect > App Review Information > Notes)
 
 ## 1. Screen recording
-Link: <UPLOAD THE PHYSICAL-DEVICE RECORDING AND PASTE ITS URL HERE>
+Attached to this submission: ScreenRecording_12-05-2026 09-36-17_1 (4).mp4 (App Review Information > Attachment).
 (Recorded on a physical iPhone running the latest iOS, starting from app launch.)
 Flow shown: launch -> Choose Photo -> contact sheet of 14 film looks -> tap a look -> compare with original
 -> adjust / crop -> Save to Photos (add-only permission prompt) -> Share sheet -> share a photo to FilmBoard
