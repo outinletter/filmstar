@@ -12,7 +12,7 @@ def q(v):
 groups = {n: add(dict(isa="PBXFileSystemSynchronizedRootGroup", path=n, sourceTree="<group>"))
           for n in ["App", "Shared", "ShareExtension", "Tests", "UITests"]}
 common = dict(SWIFT_VERSION="6.0", IPHONEOS_DEPLOYMENT_TARGET="18.0", SDKROOT="iphoneos",
-    TARGETED_DEVICE_FAMILY="1", CODE_SIGN_STYLE="Automatic", DEVELOPMENT_TEAM="A7QB8PT33N", MARKETING_VERSION="1.0",
+    TARGETED_DEVICE_FAMILY="1", CODE_SIGN_STYLE="Automatic", DEVELOPMENT_TEAM="A7QB8PT33N", MARKETING_VERSION="1.1",
     CURRENT_PROJECT_VERSION="3", LOCALIZATION_PREFERS_STRING_CATALOGS="YES", SWIFT_EMIT_LOC_STRINGS="YES")
 def configs(settings):
     ids = []
