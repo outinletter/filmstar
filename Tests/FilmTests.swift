@@ -2,7 +2,7 @@ import CoreGraphics
 import Foundation
 import ImageIO
 import Testing
-@testable import FilmBoard
+@testable import FilmStar
 
 struct FilmTests {
     @Test func originalIsUnchanged() {
@@ -138,8 +138,8 @@ struct FilmTests {
     }
 
     @MainActor @Test func oldRecipeStrengthsAreConverted() throws {
-        let defaults = UserDefaults(suiteName: "FilmBoardMigrationTests")!
-        defaults.removePersistentDomain(forName: "FilmBoardMigrationTests")
+        let defaults = UserDefaults(suiteName: "FilmStarMigrationTests")!
+        defaults.removePersistentDomain(forName: "FilmStarMigrationTests")
         let old: [Recipe?] = [Recipe(film: .velvia, adjustments: Adjustments(grain: 1, colorChrome: 2)), nil, nil]
         defaults.set(try JSONEncoder().encode(old), forKey: "recipes")
         let converted = RecipeStore(defaults: defaults).items[0]?.adjustments
@@ -147,8 +147,8 @@ struct FilmTests {
     }
 
     @MainActor @Test func recipesPersist() {
-        let defaults = UserDefaults(suiteName: "FilmBoardTests")!
-        defaults.removePersistentDomain(forName: "FilmBoardTests")
+        let defaults = UserDefaults(suiteName: "FilmStarTests")!
+        defaults.removePersistentDomain(forName: "FilmStarTests")
         let recipe = Recipe(film: .classicNeg, adjustments: Adjustments(grain: 5))
         RecipeStore(defaults: defaults).save(recipe, in: 1)
         #expect(RecipeStore(defaults: defaults).items == [nil, recipe, nil])

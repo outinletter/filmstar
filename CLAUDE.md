@@ -1,4 +1,4 @@
-# FilmBoard
+# FilmStar
 
 ## 개요·기술 스택
 - 사진 한 장에 자체 이름의 필름 효과 14종을 적용해 원본과 비교·편집·저장하는 앱 (iOS 18+, iPhone 전용)
@@ -17,5 +17,5 @@
 - Bundle ID는 `com.addvalue.filmboard` (공유 확장 `.share`)
 
 ## 명령어
-- 스킴 `FilmBoard`
-- 컴파일 확인: `xcodebuild -project FilmBoard.xcodeproj -scheme FilmBoard -destination 'generic/platform=iOS' -derivedDataPath build -quiet CODE_SIGNING_ALLOWED=NO build-for-testing`
+- 스킴 `FilmStar`
+- 컴파일 확인: `xcodebuild -project FilmStar.xcodeproj -scheme FilmStar -destination 'generic/platform=iOS' -derivedDataPath build -quiet CODE_SIGNING_ALLOWED=NO build-for-testing`

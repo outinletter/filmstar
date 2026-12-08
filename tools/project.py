@@ -1,4 +1,4 @@
-# Writes FilmBoard.xcodeproj (Xcode 16+ folder-synchronized groups).
+# Writes FilmStar.xcodeproj (Xcode 16+ folder-synchronized groups).
 import itertools
 objs = {}
 counter = itertools.count(1)
@@ -49,23 +49,23 @@ def target(name, kind, product, folders, settings, deps=(), embed=()):
 usage = "FilmStar saves the film-styled photo you choose to your library."
 shared = dict(GENERATE_INFOPLIST_FILE="YES", INFOPLIST_KEY_CFBundleDisplayName="FilmStar",
               INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription=usage)
-ext = target("FilmBoardShare", "app-extension", "FilmBoardShare.appex", ["ShareExtension", "Shared"],
+ext = target("FilmStarShare", "app-extension", "FilmStarShare.appex", ["ShareExtension", "Shared"],
     dict(shared, PRODUCT_BUNDLE_IDENTIFIER="com.addvalue.filmboard.share", INFOPLIST_FILE="Config/Share-Info.plist",
          SKIP_INSTALL="YES", APPLICATION_EXTENSION_API_ONLY="YES",
          LD_RUNPATH_SEARCH_PATHS="$(inherited) @executable_path/Frameworks @executable_path/../../Frameworks"))
-app = target("FilmBoard", "application", "FilmBoard.app", ["App", "Shared"],
+app = target("FilmStar", "application", "FilmStar.app", ["App", "Shared"],
     dict(shared, PRODUCT_BUNDLE_IDENTIFIER="com.addvalue.filmboard", INFOPLIST_FILE="Config/App-Info.plist",
          ASSETCATALOG_COMPILER_APPICON_NAME="AppIcon", ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME="AccentColor",
          INFOPLIST_KEY_UILaunchScreen_Generation="YES", INFOPLIST_KEY_UIApplicationSceneManifest_Generation="YES",
          INFOPLIST_KEY_LSApplicationCategoryType="public.app-category.photography",
          INFOPLIST_KEY_UISupportedInterfaceOrientations="UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
          LD_RUNPATH_SEARCH_PATHS="$(inherited) @executable_path/Frameworks"), deps=[ext], embed=[ext])
-unit = target("FilmBoardTests", "unit", "FilmBoardTests.xctest", ["Tests"],
+unit = target("FilmStarTests", "unit", "FilmStarTests.xctest", ["Tests"],
     dict(GENERATE_INFOPLIST_FILE="YES", PRODUCT_BUNDLE_IDENTIFIER="com.addvalue.filmboard.tests",
-         BUNDLE_LOADER="$(TEST_HOST)", TEST_HOST="$(BUILT_PRODUCTS_DIR)/FilmBoard.app/FilmBoard"), deps=[app])
-ui = target("FilmBoardUITests", "ui", "FilmBoardUITests.xctest", ["UITests"],
+         BUNDLE_LOADER="$(TEST_HOST)", TEST_HOST="$(BUILT_PRODUCTS_DIR)/FilmStar.app/FilmStar"), deps=[app])
+ui = target("FilmStarUITests", "ui", "FilmStarUITests.xctest", ["UITests"],
     dict(GENERATE_INFOPLIST_FILE="YES", PRODUCT_BUNDLE_IDENTIFIER="com.addvalue.filmboard.uitests",
-         TEST_TARGET_NAME="FilmBoard"), deps=[app])
+         TEST_TARGET_NAME="FilmStar"), deps=[app])
 
 productGroup = add(dict(isa="PBXGroup", children=products, name="Products", sourceTree="<group>"))
 main = add(dict(isa="PBXGroup", children=list(groups.values()) + [productGroup], sourceTree="<group>"))
@@ -81,12 +81,12 @@ for o in list(objs.values()):
 text = "// !$*UTF8*$!\n{ archiveVersion = 1; classes = {}; objectVersion = 77; objects = {\n"
 text += "".join(f"{q(i)} = {q(b)};\n" for i, b in objs.items())
 text += f"}}; rootObject = {q(project)}; }}\n"
-open("FilmBoard.xcodeproj/project.pbxproj", "w").write(text)
+open("FilmStar.xcodeproj/project.pbxproj", "w").write(text)
 
 def bref(t):
-    return f'<BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{t["id"]}" BuildableName="{t["product"]}" BlueprintName="{t["name"]}" ReferencedContainer="container:FilmBoard.xcodeproj"/>'
+    return f'<BuildableReference BuildableIdentifier="primary" BlueprintIdentifier="{t["id"]}" BuildableName="{t["product"]}" BlueprintName="{t["name"]}" ReferencedContainer="container:FilmStar.xcodeproj"/>'
 tests = "".join(f"<TestableReference skipped='NO'>{bref(t)}</TestableReference>" for t in [unit, ui])
-open("FilmBoard.xcodeproj/xcshareddata/xcschemes/FilmBoard.xcscheme", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
+open("FilmStar.xcodeproj/xcshareddata/xcschemes/FilmStar.xcscheme", "w").write(f'''<?xml version="1.0" encoding="UTF-8"?>
 <Scheme version="1.7">
 <BuildAction parallelizeBuildables="YES" buildImplicitDependencies="YES"><BuildActionEntries><BuildActionEntry buildForTesting="YES" buildForRunning="YES" buildForProfiling="YES" buildForArchiving="YES" buildForAnalyzing="YES">{bref(app)}</BuildActionEntry></BuildActionEntries></BuildAction>
 <TestAction buildConfiguration="Debug" shouldUseLaunchSchemeArgsEnv="YES"><Testables>{tests}</Testables></TestAction>

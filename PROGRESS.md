@@ -1,9 +1,9 @@
-# FilmBoard 진행 상황
+# FilmStar 진행 상황
 
 ## 현재 상태
 - 1.1(3) App Store Connect 업로드 완료(1.0은 이미 승인 상태라 버전 올림). 처리 후 빌드 연결·메타데이터·심사 제출 남음
 - 격자에서 사진 탭 → 바로 편집(DetailView). 격자 14장에 흔한 보정(밝기·대비·하이라이트·섀도우·채도·선명도·비네팅) 적용(`Adjustments.popular`). 편집 도구에 7종 추가. 컴파일만, 기기 설치·확인 전·미커밋. CompareView는 격자에서 안 쓰임(파일 유지)
-- 최신 버전 iPhone 설치됨(Release). 단위 테스트 12개·UI 테스트 1개 iPhone에서 통과. Git: github.com/outinletter/filmboard (공개, main)
+- 최신 버전 iPhone 설치됨(Release). 단위 테스트 12개·UI 테스트 1개 iPhone에서 통과. Git: github.com/outinletter/filmstar (공개, main)
 - 자르기 기능(`Shared/CropView.swift`) 설치됨(Release), 사용자 확인 전·새 테스트 2개 미실행
 - 보케(`Shared/Bokeh.swift`)·원본 보기 지연 단축·자르기 확대 방식 설치됨(Release), 사용자 확인 전·새 테스트 미실행. 공유 확장 메모리 확인 필요
 - 보케 탭 선택·강도 막대 설치됨, 사용자 확인 전
@@ -22,7 +22,7 @@
 - [ ] 공유 화면에서 큰 사진 저장 시 메모리 확인 (`ShareExtension/`)
 
 ## 주의사항 / 결정된 사항
-- 2026-12-06 앱 이름 FilmStar(폴더도 FilmStar). 번들 ID·타깃·xcodeproj·GitHub 저장소·처리방침 주소는 FilmBoard 그대로. ASC 스크린샷에 옛 이름이 보일 수 있음
+- 2026-12-06 앱 이름 FilmStar(폴더도 FilmStar). 번들 ID·GitHub 저장소·처리방침 주소는 FilmBoard 그대로. ASC 스크린샷에 옛 이름이 보일 수 있음
 - 중국 본토는 보안평가·AIGC 신고가 없어 판매 제외(174개 지역). 다음 업로드는 빌드 번호 4 이상(3은 2026-12-08 업로드 시도)(`tools/project.py`)
 - 제출 값: 무료, 수동 출시, 사진 및 비디오, 4+, 데이터 수집 안 함, 저작권 2026 BS Jeon, 지원 URL=처리방침. 한국어(기본)+영어(미국)
 - 2026-12-04 결정: 출시 번들 ID는 `com.addvalue.filmboard`(포털에 `FilmBoard` 이름으로 이미 등록). 기기에는 새 앱으로 설치됨
@@ -36,6 +36,7 @@
 - 기기에는 Release로 설치. 테스트 후에는 Release로 다시 설치
 
 ## 최근 세션 로그
+- 2026-12-09 프로젝트·스킴·타깃·앱 구조체를 FilmStar로 변경(번들 ID 유지). 빌드 확인 필요
 - 2026-12-08 — 1.1(3) 업로드 성공 / ASC에서 버전 1.1 생성·빌드 연결·제출 남음
 - 2026-12-08 — 격자 탭 즉시 편집, 격자에 보정 프리셋 적용, 보정 도구 7종 추가(컴파일만) / 기기 확인·커밋 남음
 - 2026-12-06 — 이름 FilmStar로 변경(앱·ASC·소개글), 빌드 2 업로드, 이전 제출 취소 후 재제출(심사 대기 중) / 결과 확인 남음(미커밋)

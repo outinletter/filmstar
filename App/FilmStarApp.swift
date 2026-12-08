@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct FilmBoardApp: App {
+struct FilmStarApp: App {
     var body: some Scene {
         WindowGroup { HomeView() }
     }
