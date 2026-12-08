@@ -25,7 +25,7 @@ ko = {
  "Load":"불러오기","Save here":"여기에 저장","Close":"닫기","Save to Photos":"사진에 저장",
  "Previous film":"이전 필름","Next film":"다음 필름","Saved to Photos.":"사진에 저장했습니다.",
  "Opening photo…":"사진을 여는 중…","See every film at once":"모든 필름 효과를 한눈에",
- "Choose a photo here, or share one to FilmBoard from the Photos app.":"사진을 선택하거나, 사진 앱에서 FilmBoard로 공유하세요.",
+ "Choose a photo here, or share one to FilmStar from the Photos app.":"사진을 선택하거나, 사진 앱에서 FilmStar로 공유하세요.",
  "Choose Photo":"사진 선택","Done":"완료",
  "Tap a subject to keep only that one sharp.":"피사체를 탭하면 그것만 선명하게 남깁니다.",
  "Keep all subjects sharp":"모든 피사체 선명하게",
@@ -46,12 +46,13 @@ ko = {
  "Lens":"렌즈","Exposure":"노출","Photo Info":"사진 정보","Show info":"정보 보기","Edit":"편집",
  "Swipe up for info":"위로 쓸어 올려 정보 보기","Swipe up to edit":"위로 쓸어 올려 편집",
  "Share":"공유",
+ "Brightness":"밝기","Contrast":"대비","Highlights":"하이라이트","Shadows":"섀도우","Saturation":"채도","Fade":"페이드","Vignette":"비네팅",
  "Shows full screen":"전체 화면으로 봅니다",
 }
 catalog = {"sourceLanguage":"en","version":"1.0","strings":{
  k:{"localizations":{"ko":{"stringUnit":{"state":"translated","value":v}}}} for k,v in ko.items()}}
 json.dump(catalog, open("Shared/Localizable.xcstrings","w"), ensure_ascii=False, indent=1)
 json.dump({"sourceLanguage":"en","version":"1.0","strings":{"NSPhotoLibraryAddUsageDescription":{"localizations":{
- "en":{"stringUnit":{"state":"translated","value":"FilmBoard saves the film-styled photo you choose to your library."}},
+ "en":{"stringUnit":{"state":"translated","value":"FilmStar saves the film-styled photo you choose to your library."}},
  "ko":{"stringUnit":{"state":"translated","value":"선택한 필름 효과를 적용한 사진을 사진 보관함에 저장하는 데 사용합니다."}}}}}},
  open("Shared/InfoPlist.xcstrings","w"), ensure_ascii=False, indent=1)

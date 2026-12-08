@@ -32,7 +32,7 @@ final class PhotoModel {
             photoNumber = current
             aspect = input.extent.width / input.extent.height
             for film in Film.allCases {
-                let image = try await FilmRenderer.shared.render(input, film: film)
+                let image = try await FilmRenderer.shared.render(input, film: film, adjustments: Self.overview(film))
                 guard current == generation else { return }
                 thumbnails[film] = image
             }
@@ -51,11 +51,14 @@ final class PhotoModel {
         // The small copies stay on screen if this fails, so there is nothing to report.
         guard let input = try? await FilmRenderer.shared.downsample(data, maxPixel: maxPixel) else { return }
         for film in Film.allCases {
-            let image = try? await FilmRenderer.shared.render(input, film: film)
+            let image = try? await FilmRenderer.shared.render(input, film: film, adjustments: Self.overview(film))
             guard current == generation else { return }
             detailed[film] = image
         }
     }
+
+    /// Every film in the overview carries the common edits; the original stays untouched.
+    private static func overview(_ film: Film) -> Adjustments { film == .original ? Adjustments() : .popular }
 
     func fail(_ error: Error) {
         isLoading = false

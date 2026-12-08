@@ -72,7 +72,9 @@ struct ContactSheetView: View {
         .sensoryFeedback(.selection, trigger: selected)
         .fullScreenCover(item: $selected) { film in
             if let data = model.data {
-                CompareView(data: data, film: film, allowsRecipes: allowsRecipes, exportMaxPixel: exportMaxPixel)
+                // Straight to the editor, starting from what the overview showed.
+                DetailView(data: data, film: film, adjustments: .popular,
+                           allowsRecipes: allowsRecipes, exportMaxPixel: exportMaxPixel) { _ in }
             }
         }
     }

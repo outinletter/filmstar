@@ -13,7 +13,7 @@ struct DetailView: View {
     @ScaledMetric(relativeTo: .caption) private var panelHeight: CGFloat = 116
 
     private enum Tool: String, CaseIterable, Identifiable {
-        case film, crop, bokeh, grain, chrome, chromeBlue, sharpness, whiteBalance, recipes
+        case film, crop, bokeh, exposure, contrast, highlights, shadows, saturation, fade, vignette, grain, chrome, chromeBlue, sharpness, whiteBalance, recipes
         var id: Self { self }
 
         var title: String {
@@ -21,6 +21,13 @@ struct DetailView: View {
             case .film: String(localized: "Film")
             case .crop: String(localized: "Crop")
             case .bokeh: String(localized: "Bokeh")
+            case .exposure: String(localized: "Brightness")
+            case .contrast: String(localized: "Contrast")
+            case .highlights: String(localized: "Highlights")
+            case .shadows: String(localized: "Shadows")
+            case .saturation: String(localized: "Saturation")
+            case .fade: String(localized: "Fade")
+            case .vignette: String(localized: "Vignette")
             case .grain: String(localized: "Grain")
             case .chrome: String(localized: "Deep Color")
             case .chromeBlue: String(localized: "Deep Blue")
@@ -35,6 +42,13 @@ struct DetailView: View {
             case .film: "film"
             case .crop: "crop"
             case .bokeh: "camera.aperture"
+            case .exposure: "sun.max"
+            case .contrast: "circle.lefthalf.filled"
+            case .highlights: "sun.max.trianglebadge.exclamationmark"
+            case .shadows: "moon"
+            case .saturation: "paintpalette"
+            case .fade: "cloud.fog"
+            case .vignette: "circle.dashed"
             case .grain: "circle.dotted"
             case .chrome: "drop.fill"
             case .chromeBlue: "drop"
@@ -236,6 +250,20 @@ struct DetailView: View {
             filmStrip
         case .bokeh:
             bokehPanel.padding(.horizontal)
+        case .exposure:
+            slider(String(localized: "Brightness"), $adjustments.exposure, in: -10...10).padding(.horizontal)
+        case .contrast:
+            slider(String(localized: "Contrast"), $adjustments.contrast, in: -10...10).padding(.horizontal)
+        case .highlights:
+            slider(String(localized: "Highlights"), $adjustments.highlights, in: -10...10).padding(.horizontal)
+        case .shadows:
+            slider(String(localized: "Shadows"), $adjustments.shadows, in: -10...10).padding(.horizontal)
+        case .saturation:
+            slider(String(localized: "Saturation"), $adjustments.saturation, in: -10...10).padding(.horizontal)
+        case .fade:
+            strengthSlider(String(localized: "Fade"), $adjustments.fade).padding(.horizontal)
+        case .vignette:
+            strengthSlider(String(localized: "Vignette"), $adjustments.vignette).padding(.horizontal)
         case .grain:
             VStack(spacing: 4) {
                 strengthSlider(String(localized: "Grain"), $adjustments.grain)

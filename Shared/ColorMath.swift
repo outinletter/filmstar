@@ -10,8 +10,40 @@ enum ColorMath {
         c.x *= 1 + Float(a.wbRed) * 0.018
         c.z *= 1 + Float(a.wbBlue) * 0.018
         c = simd_clamp(c, .zero, .one)
+        c = tone(c, a)
         if film != .original { c = grade(c, film.look) }
+        c = finish(c, a)
         c = chrome(c, warm: a.colorChrome, blue: a.chromeBlue)
+        return simd_clamp(c, .zero, .one)
+    }
+
+    /// Brightness first, then highlights and shadows weighted by how bright each pixel is.
+    private static func tone(_ input: SIMD3<Float>, _ a: Adjustments) -> SIMD3<Float> {
+        guard a.exposure != 0 || a.highlights != 0 || a.shadows != 0 else { return input }
+        var c = input * pow(2, Float(a.exposure) * 0.06)
+        let y = min(max(simd_dot(c, luma), 0), 1)
+        c += SIMD3(repeating: Float(a.shadows) * 0.03 * (1 - y) * (1 - y) + Float(a.highlights) * 0.03 * y * y)
+        return simd_clamp(c, .zero, .one)
+    }
+
+    /// Contrast, saturation and fade, applied after the film look.
+    private static func finish(_ input: SIMD3<Float>, _ a: Adjustments) -> SIMD3<Float> {
+        guard a.contrast != 0 || a.saturation != 0 || a.fade != 0 else { return input }
+        var c = input
+        if a.saturation != 0 {
+            let y = simd_dot(c, luma)
+            c = simd_clamp(SIMD3(repeating: y) + (c - SIMD3(repeating: y)) * (1 + Float(a.saturation) * 0.06), .zero, .one)
+        }
+        if a.contrast != 0 {
+            for i in 0..<3 {
+                let v = c[i], s = v * v * (3 - 2 * v)
+                c[i] = v + (s - v) * Float(a.contrast) * 0.08
+            }
+        }
+        if a.fade > 0 {
+            let lift = Float(a.fade) * 0.012
+            c = SIMD3(repeating: lift) + c * (1 - lift)
+        }
         return simd_clamp(c, .zero, .one)
     }
 

@@ -48,7 +48,7 @@ private struct ShareRootView: View {
                     ProgressView("Opening photo…")
                 }
             }
-            .navigationTitle("FilmBoard")
+            .navigationTitle("FilmStar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .confirmationAction) { Button("Done", action: done) }

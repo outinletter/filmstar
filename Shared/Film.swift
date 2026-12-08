@@ -173,6 +173,19 @@ struct Adjustments: Codable, Equatable, Sendable {
     var bokeh: Int?
     /// A point on the subject to keep sharp, in unit coordinates of the uncropped photo; nil keeps all.
     var focus: CGPoint?
+    // Everyday photo-editor controls. Each is a step count; 0 is off.
+    var exposure = 0        // -10...10, brightness
+    var contrast = 0        // -10...10
+    var highlights = 0      // -10...10, negative recovers bright areas
+    var shadows = 0         // -10...10, positive opens dark areas
+    var saturation = 0      // -10...10
+    var fade = 0            // 0...10, lifts the blacks
+    var vignette = 0        // 0...10, darkens the corners
+
+    /// What people most often apply to a photo: a touch of brightness, contrast, color and sharpness,
+    /// tamed highlights, opened shadows and a light vignette. Shown on every film in the overview.
+    static let popular = Adjustments(sharpness: 2, exposure: 1, contrast: 2, highlights: -3, shadows: 3,
+                                     saturation: 1, vignette: 2)
 
     /// The same framing without any look, for showing the original.
     var framingOnly: Adjustments { Adjustments(crop: crop) }
@@ -181,4 +194,28 @@ struct Adjustments: Codable, Equatable, Sendable {
 struct Recipe: Codable, Equatable, Sendable {
     var film: Film
     var adjustments: Adjustments
+}
+
+extension Adjustments {
+    /// Recipes saved by earlier versions lack the newer keys, so every key is optional.
+    init(from decoder: any Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        grain = try c.decodeIfPresent(Int.self, forKey: .grain) ?? 0
+        largeGrain = try c.decodeIfPresent(Bool.self, forKey: .largeGrain) ?? false
+        colorChrome = try c.decodeIfPresent(Int.self, forKey: .colorChrome) ?? 0
+        chromeBlue = try c.decodeIfPresent(Int.self, forKey: .chromeBlue) ?? 0
+        sharpness = try c.decodeIfPresent(Int.self, forKey: .sharpness) ?? 0
+        wbRed = try c.decodeIfPresent(Int.self, forKey: .wbRed) ?? 0
+        wbBlue = try c.decodeIfPresent(Int.self, forKey: .wbBlue) ?? 0
+        crop = try c.decodeIfPresent(CGRect.self, forKey: .crop)
+        bokeh = try c.decodeIfPresent(Int.self, forKey: .bokeh)
+        focus = try c.decodeIfPresent(CGPoint.self, forKey: .focus)
+        exposure = try c.decodeIfPresent(Int.self, forKey: .exposure) ?? 0
+        contrast = try c.decodeIfPresent(Int.self, forKey: .contrast) ?? 0
+        highlights = try c.decodeIfPresent(Int.self, forKey: .highlights) ?? 0
+        shadows = try c.decodeIfPresent(Int.self, forKey: .shadows) ?? 0
+        saturation = try c.decodeIfPresent(Int.self, forKey: .saturation) ?? 0
+        fade = try c.decodeIfPresent(Int.self, forKey: .fade) ?? 0
+        vignette = try c.decodeIfPresent(Int.self, forKey: .vignette) ?? 0
+    }
 }

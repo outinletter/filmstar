@@ -18,7 +18,7 @@ struct HomeView: View {
                     ContentUnavailableView {
                         Label("See every film at once", systemImage: "camera.filters")
                     } description: {
-                        Text("Choose a photo here, or share one to FilmBoard from the Photos app.")
+                        Text("Choose a photo here, or share one to FilmStar from the Photos app.")
                     } actions: {
                         Button("Choose Photo") { picking = true }
                             .buttonStyle(.borderedProminent)
@@ -34,7 +34,7 @@ struct HomeView: View {
                         .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 12))
                 }
             }
-            .navigationTitle("FilmBoard")
+            .navigationTitle("FilmStar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {

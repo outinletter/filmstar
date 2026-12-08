@@ -362,12 +362,12 @@
     }
    }
   },
-  "Choose a photo here, or share one to FilmBoard from the Photos app.": {
+  "Choose a photo here, or share one to FilmStar from the Photos app.": {
    "localizations": {
     "ko": {
      "stringUnit": {
       "state": "translated",
-      "value": "사진을 선택하거나, 사진 앱에서 FilmBoard로 공유하세요."
+      "value": "사진을 선택하거나, 사진 앱에서 FilmStar로 공유하세요."
      }
     }
    }
@@ -858,6 +858,76 @@
      "stringUnit": {
       "state": "translated",
       "value": "공유"
+     }
+    }
+   }
+  },
+  "Brightness": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "밝기"
+     }
+    }
+   }
+  },
+  "Contrast": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "대비"
+     }
+    }
+   }
+  },
+  "Highlights": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "하이라이트"
+     }
+    }
+   }
+  },
+  "Shadows": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "섀도우"
+     }
+    }
+   }
+  },
+  "Saturation": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "채도"
+     }
+    }
+   }
+  },
+  "Fade": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "페이드"
+     }
+    }
+   }
+  },
+  "Vignette": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "비네팅"
      }
     }
    }

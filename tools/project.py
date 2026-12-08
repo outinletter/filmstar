@@ -13,7 +13,7 @@ groups = {n: add(dict(isa="PBXFileSystemSynchronizedRootGroup", path=n, sourceTr
           for n in ["App", "Shared", "ShareExtension", "Tests", "UITests"]}
 common = dict(SWIFT_VERSION="6.0", IPHONEOS_DEPLOYMENT_TARGET="18.0", SDKROOT="iphoneos",
     TARGETED_DEVICE_FAMILY="1", CODE_SIGN_STYLE="Automatic", DEVELOPMENT_TEAM="A7QB8PT33N", MARKETING_VERSION="1.0",
-    CURRENT_PROJECT_VERSION="1", LOCALIZATION_PREFERS_STRING_CATALOGS="YES", SWIFT_EMIT_LOC_STRINGS="YES")
+    CURRENT_PROJECT_VERSION="3", LOCALIZATION_PREFERS_STRING_CATALOGS="YES", SWIFT_EMIT_LOC_STRINGS="YES")
 def configs(settings):
     ids = []
     for name in ["Debug", "Release"]:
@@ -46,8 +46,8 @@ def target(name, kind, product, folders, settings, deps=(), embed=()):
         fileSystemSynchronizedGroups=[groups[f] for f in folders], buildConfigurationList=configs(base)))
     return dict(id=tid, ref=ref, name=name, product=product)
 
-usage = "FilmBoard saves the film-styled photo you choose to your library."
-shared = dict(GENERATE_INFOPLIST_FILE="YES", INFOPLIST_KEY_CFBundleDisplayName="FilmBoard",
+usage = "FilmStar saves the film-styled photo you choose to your library."
+shared = dict(GENERATE_INFOPLIST_FILE="YES", INFOPLIST_KEY_CFBundleDisplayName="FilmStar",
               INFOPLIST_KEY_NSPhotoLibraryAddUsageDescription=usage)
 ext = target("FilmBoardShare", "app-extension", "FilmBoardShare.appex", ["ShareExtension", "Shared"],
     dict(shared, PRODUCT_BUNDLE_IDENTIFIER="com.addvalue.filmboard.share", INFOPLIST_FILE="Config/Share-Info.plist",

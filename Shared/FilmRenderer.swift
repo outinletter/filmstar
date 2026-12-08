@@ -38,7 +38,7 @@ actor FilmRenderer {
     func isSubject(_ image: CIImage, at point: CGPoint) -> Bool { (subjects(image)?.instance(at: point) ?? 0) > 0 }
 
     private func cubeData(_ film: Film, _ a: Adjustments) -> Data {
-        let key = "\(film.rawValue) \(a.wbRed) \(a.wbBlue) \(a.colorChrome) \(a.chromeBlue)"
+        let key = "\(film.rawValue) \(a.wbRed) \(a.wbBlue) \(a.colorChrome) \(a.chromeBlue) \(a.exposure) \(a.contrast) \(a.highlights) \(a.shadows) \(a.saturation) \(a.fade)"
         if let data = cubes[key] { return data }
         let data = ColorMath.cube(film: film, adjustments: a)
         if cubes.count >= 32 { cubes.removeAll() }
@@ -122,6 +122,14 @@ actor FilmRenderer {
 
         // Radii scale with resolution so preview and export look alike.
         let unit = max(extent.width, extent.height) / 2000
+        if a.vignette > 0 {
+            image = image.applyingFilter("CIVignetteEffect", parameters: [
+                "inputCenter": CIVector(x: extent.midX, y: extent.midY),
+                "inputRadius": hypot(extent.width, extent.height) * 0.45,
+                "inputIntensity": Double(a.vignette) * 0.1,
+                "inputFalloff": 0.5,
+            ])
+        }
         if a.sharpness > 0 {
             let sharpen = CIFilter.sharpenLuminance()
             sharpen.inputImage = image
