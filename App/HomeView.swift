@@ -44,7 +44,8 @@ struct HomeView: View {
             .toolbar {
                 if model.data != nil || model.isLoading {
                     ToolbarItem(placement: .cancellationAction) {
-                        Button("Cancel") { model.reset() }
+                        Button("Cancel", systemImage: "xmark") { model.reset() }
+                            .labelStyle(.iconOnly)
                             .keyboardShortcut(.cancelAction)
                     }
                 }
