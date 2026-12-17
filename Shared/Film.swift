@@ -36,8 +36,10 @@ struct FilmLook: Sendable, Equatable {
 
 /// Display names are our own, not camera makers' trademarks. Raw values are internal and stay stable for saved recipes.
 enum Film: String, CaseIterable, Identifiable, Codable, Sendable {
-    case original, provia, velvia, astia, classicChrome, classicNeg, nostalgicNeg, golden
-    case eterna, fadedPrint, bleachBypass, acros, monochrome, hardMono, sepia, detail, neutral
+    // The order is the grid order: base looks, vivid and soft, muted and warm, faded, then black and white.
+    case original, provia, neutral, detail, velvia, astia
+    case classicChrome, classicNeg, nostalgicNeg, golden, eterna, fadedPrint, bleachBypass
+    case monochrome, acros, hardMono, sepia
 
     var id: String { rawValue }
 
