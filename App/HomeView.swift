@@ -49,18 +49,21 @@ struct HomeView: View {
                             .keyboardShortcut(.cancelAction)
                     }
                 }
+                // One item with no extra gaps, so the three icons sit close together.
                 ToolbarItem(placement: .topBarTrailing) {
-                    Button("About", systemImage: "info.circle") { showsAbout = true }
-                }
-                if CameraPicker.isAvailable {
-                    ToolbarItem(placement: .primaryAction) {
-                        Button("Take Photo", systemImage: "camera") { shooting = true }
-                            .keyboardShortcut("t")
+                    HStack(spacing: 0) {
+                        Button("About", systemImage: "info.circle") { showsAbout = true }
+                            .frame(minWidth: 44, minHeight: 44)
+                        if CameraPicker.isAvailable {
+                            Button("Take Photo", systemImage: "camera") { shooting = true }
+                                .keyboardShortcut("t")
+                                .frame(minWidth: 44, minHeight: 44)
+                        }
+                        Button("Choose Photo", systemImage: "photo.on.rectangle") { picking = true }
+                            .keyboardShortcut("o")
+                            .frame(minWidth: 44, minHeight: 44)
                     }
-                }
-                ToolbarItem(placement: .primaryAction) {
-                    Button("Choose Photo", systemImage: "photo.on.rectangle") { picking = true }
-                        .keyboardShortcut("o")
+                    .labelStyle(.iconOnly)
                 }
             }
             .safeAreaInset(edge: .bottom) {
