@@ -216,12 +216,25 @@ struct DetailView: View {
 
     private var controls: some View {
         VStack(spacing: 8) {
-            panel.frame(height: panelHeight)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: 4) {
-                    ForEach(Tool.allCases.filter { allowsRecipes || $0 != .recipes }) { toolButton($0) }
+            ZStack {
+                panel.id(tool)
+                    .transition(reduceMotion ? .opacity : .asymmetric(
+                        insertion: .offset(x: 28).combined(with: .opacity), removal: .opacity))
+            }
+            .frame(height: panelHeight)
+            .clipped()
+            .animation(.easeOut(duration: 0.22), value: tool)
+            ScrollViewReader { proxy in
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 4) {
+                        ForEach(Tool.allCases.filter { allowsRecipes || $0 != .recipes }) { toolButton($0).id($0) }
+                    }
+                    .padding(.horizontal, 8)
                 }
-                .padding(.horizontal, 8)
+                // A tool at either screen edge slides inward to the middle when chosen.
+                .onChange(of: tool) { _, new in
+                    withAnimation(.easeOut(duration: 0.25)) { proxy.scrollTo(new, anchor: .center) }
+                }
             }
         }
         .padding(.vertical, 8)

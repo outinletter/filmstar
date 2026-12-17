@@ -112,14 +112,19 @@ enum ColorMath {
     }
 
     static func cube(film: Film, adjustments: Adjustments, size: Int = 32) -> Data {
-        var values = [Float]()
-        values.reserveCapacity(size * size * size * 4)
         let step = 1 / Float(size - 1)
-        for b in 0..<size {
-            for g in 0..<size {
-                for r in 0..<size {
-                    let out = apply(SIMD3(Float(r), Float(g), Float(b)) * step, film: film, adjustments: adjustments)
-                    values.append(contentsOf: [out.x, out.y, out.z, 1])
+        var values = [Float](repeating: 0, count: size * size * size * 4)
+        // One blue layer per core at a time: building the table is the slow part of every film change.
+        values.withUnsafeMutableBufferPointer { buffer in
+            nonisolated(unsafe) let out = buffer
+            DispatchQueue.concurrentPerform(iterations: size) { b in
+                var i = b * size * size * 4
+                for g in 0..<size {
+                    for r in 0..<size {
+                        let c = apply(SIMD3(Float(r), Float(g), Float(b)) * step, film: film, adjustments: adjustments)
+                        out[i] = c.x; out[i + 1] = c.y; out[i + 2] = c.z; out[i + 3] = 1
+                        i += 4
+                    }
                 }
             }
         }

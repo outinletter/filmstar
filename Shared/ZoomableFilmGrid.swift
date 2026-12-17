@@ -65,6 +65,19 @@ final class FilmGridScrollView: UIScrollView {
         // Three fingers are left for changing the column count.
         panGestureRecognizer.maximumNumberOfTouches = 2
         addSubview(board)
+        // Only a brief single-finger tap chooses a film; a slide or a multi-finger move never does.
+        let tap = UITapGestureRecognizer(target: self, action: #selector(tapped(_:)))
+        tap.numberOfTouchesRequired = 1
+        tap.cancelsTouchesInView = false
+        addGestureRecognizer(tap)
+    }
+
+    @objc private func tapped(_ tap: UITapGestureRecognizer) {
+        guard tap.state == .ended, !isDragging, !isDecelerating, !isZooming, !isZoomBouncing else { return }
+        let point = tap.location(in: board)
+        if let film = tiles.first(where: { !$0.value.isHidden && $0.value.frame.contains(point) })?.key {
+            onSelect(film)
+        }
     }
 
     @available(*, unavailable)
@@ -89,7 +102,8 @@ final class FilmGridScrollView: UIScrollView {
 
     private func makeTile(_ film: Film) -> FilmTile {
         let tile = FilmTile(film: film)
-        tile.addAction(UIAction { [weak self] _ in self?.onSelect(film) }, for: .touchUpInside)
+        tile.isUserInteractionEnabled = false
+        tile.onActivate = { [weak self] in self?.onSelect(film) }
         tiles[film] = tile
         board.addSubview(tile)
         return tile
@@ -132,6 +146,9 @@ final class FilmTile: UIControl {
     private let name = UILabel()
     private let strip = UIView()
     private let spinner = UIActivityIndicatorView(style: .medium)
+    var onActivate: () -> Void = {}
+
+    override func accessibilityActivate() -> Bool { onActivate(); return true }
 
     init(film: Film) {
         super.init(frame: .zero)

@@ -57,8 +57,8 @@ final class PhotoModel {
         }
     }
 
-    /// Every film in the overview carries the common edits; the original stays untouched.
-    private static func overview(_ film: Film) -> Adjustments { film == .original ? Adjustments() : .popular }
+    /// The overview shows only the film look, without extra edits.
+    private static func overview(_ film: Film) -> Adjustments { Adjustments() }
 
     func fail(_ error: Error) {
         isLoading = false

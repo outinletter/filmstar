@@ -40,8 +40,8 @@ private struct ShareRootView: View {
         NavigationStack {
             Group {
                 if model.data != nil {
-                    // Extensions have a tight memory limit, so exports are capped.
-                    ContactSheetView(model: model, allowsRecipes: false, exportMaxPixel: 4096)
+                    // Extensions have a tight memory limit, so exports are capped; 4096px exports were ended by the system before saving.
+                    ContactSheetView(model: model, allowsRecipes: false, exportMaxPixel: 2560)
                 } else if let message = model.errorMessage {
                     ContentUnavailableView(message, systemImage: "exclamationmark.triangle")
                 } else {
