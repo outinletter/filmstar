@@ -11,7 +11,8 @@ enum ColorMath {
         c.z *= 1 + Float(a.wbBlue) * 0.018
         c = simd_clamp(c, .zero, .one)
         c = tone(c, a)
-        if film != .original { c = grade(c, film.look) }
+        if a.tone != 0 { c = adjustHues(c, skinTone(a.tone)) }
+        if film != .original { c = grade(c, film.look, a) }
         c = finish(c, a)
         c = chrome(c, warm: a.colorChrome, blue: a.chromeBlue)
         return simd_clamp(c, .zero, .one)
@@ -47,9 +48,26 @@ enum ColorMath {
         return simd_clamp(c, .zero, .one)
     }
 
-    private static func grade(_ input: SIMD3<Float>, _ look: FilmLook) -> SIMD3<Float> {
+    /// Turns the red-to-yellow range together: negative leans red, positive leans yellow.
+    private static func skinTone(_ step: Int) -> [HueBand: HueAdjustment] {
+        let degrees = Float(step) * 2.5
+        return [.red: .init(hue: degrees), .orange: .init(hue: degrees), .yellow: .init(hue: degrees)]
+    }
+
+    /// Channel weights of a colored filter in front of black-and-white film, indexed by Adjustments.monoFilter.
+    private static let filterWeights: [SIMD3<Float>] = [[0.45, 0.50, 0.05], [0.60, 0.36, 0.04],
+                                                        [0.85, 0.14, 0.01], [0.12, 0.82, 0.06]]
+    /// Shadow and highlight tints, indexed by Adjustments.monoToning.
+    private static let toning: [(SIMD3<Float>, SIMD3<Float>)] = [
+        ([0.07, 0.022, -0.035], [0.11, 0.045, -0.09]), ([-0.04, 0, 0.06], [-0.02, 0.01, 0.07]),
+        ([0.03, -0.02, 0.05], [0.06, -0.01, 0.05]), ([-0.02, 0.05, -0.01], [0, 0.06, -0.03])]
+
+    private static func grade(_ input: SIMD3<Float>, _ look: FilmLook, _ a: Adjustments) -> SIMD3<Float> {
         var c = input
-        if let weights = look.mono {
+        var shadowTint = look.shadowTint, highlightTint = look.highlightTint
+        if var weights = look.mono {
+            if (1...filterWeights.count).contains(a.monoFilter) { weights = filterWeights[a.monoFilter - 1] }
+            if (1...toning.count).contains(a.monoToning) { (shadowTint, highlightTint) = toning[a.monoToning - 1] }
             c = SIMD3(repeating: simd_dot(c, weights))
         } else {
             c = adjustHues(c, look.bands)
@@ -64,7 +82,7 @@ enum ColorMath {
         }
         let y = simd_dot(c, luma)
         let shadow = (1 - y) * (1 - y)
-        c += look.shadowTint * shadow + look.highlightTint * (y * y)
+        c += shadowTint * shadow + highlightTint * (y * y)
         return simd_clamp(c, .zero, .one)
     }
 

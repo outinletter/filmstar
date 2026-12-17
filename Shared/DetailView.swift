@@ -10,10 +10,10 @@ struct DetailView: View {
     /// The values the editor opened with, and where Done sends the result.
     private let initial: Recipe
     private let onDone: (Recipe) -> Void
-    @ScaledMetric(relativeTo: .caption) private var panelHeight: CGFloat = 116
+    @ScaledMetric(relativeTo: .caption) private var panelHeight: CGFloat = 140
 
     private enum Tool: String, CaseIterable, Identifiable {
-        case film, crop, bokeh, exposure, contrast, highlights, shadows, saturation, fade, vignette, grain, chrome, chromeBlue, sharpness, whiteBalance, recipes
+        case film, crop, bokeh, exposure, contrast, highlights, shadows, saturation, fade, vignette, grain, chrome, chromeBlue, sharpness, tone, monoFilter, whiteBalance, recipes
         var id: Self { self }
 
         var title: String {
@@ -32,6 +32,8 @@ struct DetailView: View {
             case .chrome: String(localized: "Deep Color")
             case .chromeBlue: String(localized: "Deep Blue")
             case .sharpness: String(localized: "Sharpness")
+            case .tone: String(localized: "Color Tone")
+            case .monoFilter: String(localized: "B&W Filter")
             case .whiteBalance: String(localized: "WB Shift")
             case .recipes: String(localized: "My recipes")
             }
@@ -53,6 +55,8 @@ struct DetailView: View {
             case .chrome: "drop.fill"
             case .chromeBlue: "drop"
             case .sharpness: "triangle"
+            case .tone: "face.smiling"
+            case .monoFilter: "circle.lefthalf.striped.horizontal"
             case .whiteBalance: "thermometer.medium"
             case .recipes: "bookmark"
             }
@@ -293,7 +297,16 @@ struct DetailView: View {
         case .chromeBlue:
             strengthSlider(String(localized: "Deep Blue"), $adjustments.chromeBlue).padding(.horizontal)
         case .sharpness:
-            slider(String(localized: "Sharpness"), $adjustments.sharpness, in: -5...5).padding(.horizontal)
+            VStack(spacing: 0) {
+                slider(String(localized: "Strength"), $adjustments.sharpness, in: -5...5)
+                slider(String(localized: "Fineness"), $adjustments.sharpFineness, in: -5...5)
+                slider(String(localized: "Threshold"), $adjustments.sharpThreshold, in: 0...10)
+            }
+            .padding(.horizontal)
+        case .tone:
+            slider(String(localized: "Color Tone"), $adjustments.tone, in: -4...4).padding(.horizontal)
+        case .monoFilter:
+            monoPanel.padding(.horizontal)
         case .whiteBalance:
             VStack(spacing: 8) {
                 slider("R", $adjustments.wbRed, in: -9...9)
@@ -303,6 +316,34 @@ struct DetailView: View {
         case .recipes:
             recipeButtons.padding(.horizontal)
         }
+    }
+
+    /// Colored filter and toning belong to black-and-white films only.
+    private var monoPanel: some View {
+        let isMono = film.look.mono != nil
+        return VStack(spacing: 6) {
+            Picker("B&W Filter", selection: $adjustments.monoFilter) {
+                Text("Film").tag(0)
+                Text("Yellow").tag(1)
+                Text("Orange").tag(2)
+                Text("Red").tag(3)
+                Text("Green").tag(4)
+            }
+            Picker("Toning", selection: $adjustments.monoToning) {
+                Text("Film").tag(0)
+                Text("Sepia").tag(1)
+                Text("Blue").tag(2)
+                Text("Purple").tag(3)
+                Text("Green").tag(4)
+            }
+            if !isMono {
+                Text("Choose a black-and-white film to use these.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .pickerStyle(.segmented)
+        .disabled(!isMono)
     }
 
     private static let thumbnailSide: CGFloat = 76

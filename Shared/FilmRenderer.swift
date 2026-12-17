@@ -38,7 +38,7 @@ actor FilmRenderer {
     func isSubject(_ image: CIImage, at point: CGPoint) -> Bool { (subjects(image)?.instance(at: point) ?? 0) > 0 }
 
     private func cubeData(_ film: Film, _ a: Adjustments) -> Data {
-        let key = "\(film.rawValue) \(a.wbRed) \(a.wbBlue) \(a.colorChrome) \(a.chromeBlue) \(a.exposure) \(a.contrast) \(a.highlights) \(a.shadows) \(a.saturation) \(a.fade)"
+        let key = "\(film.rawValue) \(a.wbRed) \(a.wbBlue) \(a.colorChrome) \(a.chromeBlue) \(a.exposure) \(a.contrast) \(a.highlights) \(a.shadows) \(a.saturation) \(a.fade) \(a.tone) \(a.monoFilter) \(a.monoToning)"
         if let data = cubes[key] { return data }
         let data = ColorMath.cube(film: film, adjustments: a)
         if cubes.count >= 32 { cubes.removeAll() }
@@ -130,12 +130,33 @@ actor FilmRenderer {
                 "inputFalloff": 0.5,
             ])
         }
-        if a.sharpness > 0 {
+        // The film's own sharpening adds to the chosen amount; fineness and threshold use the film's when unset.
+        let amount = Float(a.sharpness) * 0.2 + film.look.sharpen
+        let fineness = a.sharpFineness != 0 ? a.sharpFineness : film.look.fineness
+        let threshold = a.sharpThreshold != 0 ? a.sharpThreshold : film.look.threshold
+        if amount > 0 {
             let sharpen = CIFilter.sharpenLuminance()
             sharpen.inputImage = image
-            sharpen.sharpness = Float(a.sharpness) * 0.2
-            sharpen.radius = Float(1.7 * unit)
-            image = sharpen.outputImage ?? image
+            sharpen.sharpness = amount
+            sharpen.radius = Float(1.7 * unit * pow(1.3, Double(fineness)))
+            if threshold > 0, let sharpened = sharpen.outputImage {
+                // Only edges stronger than the threshold take the sharpened pixels.
+                let level = CGFloat(threshold) * 0.02
+                let mask = image.applyingFilter("CIEdges", parameters: [kCIInputIntensityKey: 6])
+                    .applyingFilter("CIColorMatrix", parameters: [
+                        "inputRVector": CIVector(x: 10, y: 0, z: 0, w: 0), "inputGVector": CIVector(x: 10, y: 0, z: 0, w: 0),
+                        "inputBVector": CIVector(x: 10, y: 0, z: 0, w: 0), "inputAVector": CIVector(x: 0, y: 0, z: 0, w: 0),
+                        "inputBiasVector": CIVector(x: -level * 10, y: -level * 10, z: -level * 10, w: 1)])
+                    .applyingGaussianBlur(sigma: 1.5 * unit)
+                    .cropped(to: extent)
+                let blend = CIFilter.blendWithMask()
+                blend.inputImage = sharpened
+                blend.backgroundImage = image
+                blend.maskImage = mask
+                image = blend.outputImage ?? sharpened
+            } else {
+                image = sharpen.outputImage ?? image
+            }
         } else if a.sharpness < 0 {
             image = image.clampedToExtent()
                 .applyingGaussianBlur(sigma: Double(-a.sharpness) * 0.35 * unit)

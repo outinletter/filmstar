@@ -26,12 +26,18 @@ struct FilmLook: Sendable, Equatable {
     var mono: SIMD3<Float>? = nil
     /// Grain that belongs to the film itself, as soft-light noise strength.
     var grain: Float = 0
+    /// Sharpening that belongs to the film itself, on the same scale as one step of Sharpness x 5 (0...1).
+    var sharpen: Float = 0
+    /// Size of the detail that is sharpened, -5 (finest) ... 5 (coarsest).
+    var fineness = 0
+    /// How strong an edge must be before it is sharpened, 0 ... 10; 0 sharpens even low-contrast areas.
+    var threshold = 0
 }
 
 /// Display names are our own, not camera makers' trademarks. Raw values are internal and stay stable for saved recipes.
 enum Film: String, CaseIterable, Identifiable, Codable, Sendable {
     case original, provia, velvia, astia, classicChrome, classicNeg, nostalgicNeg, golden
-    case eterna, fadedPrint, bleachBypass, acros, monochrome, hardMono, sepia
+    case eterna, fadedPrint, bleachBypass, acros, monochrome, hardMono, sepia, detail, neutral
 
     var id: String { rawValue }
 
@@ -63,6 +69,8 @@ enum Film: String, CaseIterable, Identifiable, Codable, Sendable {
         case .monochrome: "Mono"
         case .hardMono: "Hard Mono"
         case .sepia: "Sepia"
+        case .detail: "Detail"
+        case .neutral: "Neutral"
         }
     }
 
@@ -83,6 +91,8 @@ enum Film: String, CaseIterable, Identifiable, Codable, Sendable {
         case .monochrome: String(localized: "Standard black and white.")
         case .hardMono: String(localized: "Punchy black and white with heavy grain.")
         case .sepia: String(localized: "Warm brown monochrome.")
+        case .detail: String(localized: "Calm contrast with fine sharpening that keeps small details, for landscapes.")
+        case .neutral: String(localized: "Flat, low-contrast color that leaves room for your own edits.")
         }
     }
 
@@ -151,6 +161,10 @@ enum Film: String, CaseIterable, Identifiable, Codable, Sendable {
         case .sepia:
             FilmLook(contrast: 0.08, blackLift: 0.045, whiteRoll: 0.03, shadowTint: [0.07, 0.022, -0.035],
                      highlightTint: [0.11, 0.045, -0.09], mono: [0.2126, 0.7152, 0.0722])
+        case .detail:
+            FilmLook(contrast: -0.1, saturation: 0.96, blackLift: 0.015, sharpen: 0.6, fineness: -4, threshold: 0)
+        case .neutral:
+            FilmLook(contrast: -0.2, saturation: 0.82, blackLift: 0.03)
         }
     }
 }
@@ -181,6 +195,11 @@ struct Adjustments: Codable, Equatable, Sendable {
     var saturation = 0      // -10...10
     var fade = 0            // 0...10, lifts the blacks
     var vignette = 0        // 0...10, darkens the corners
+    var sharpFineness = 0   // -5...5, size of the detail that is sharpened (negative is finer)
+    var sharpThreshold = 0  // 0...10, higher sharpens only strong edges
+    var tone = 0            // -4...4, negative pushes skin toward red, positive toward yellow
+    var monoFilter = 0      // 0...4: film's own, yellow, orange, red, green; black-and-white films only
+    var monoToning = 0      // 0...4: film's own, sepia, blue, purple, green; black-and-white films only
 
     /// What people most often apply to a photo: a touch of brightness, contrast, color and sharpness,
     /// tamed highlights, opened shadows and a light vignette. Shown on every film in the overview.
@@ -217,5 +236,10 @@ extension Adjustments {
         saturation = try c.decodeIfPresent(Int.self, forKey: .saturation) ?? 0
         fade = try c.decodeIfPresent(Int.self, forKey: .fade) ?? 0
         vignette = try c.decodeIfPresent(Int.self, forKey: .vignette) ?? 0
+        sharpFineness = try c.decodeIfPresent(Int.self, forKey: .sharpFineness) ?? 0
+        sharpThreshold = try c.decodeIfPresent(Int.self, forKey: .sharpThreshold) ?? 0
+        tone = try c.decodeIfPresent(Int.self, forKey: .tone) ?? 0
+        monoFilter = try c.decodeIfPresent(Int.self, forKey: .monoFilter) ?? 0
+        monoToning = try c.decodeIfPresent(Int.self, forKey: .monoToning) ?? 0
     }
 }

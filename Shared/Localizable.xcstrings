@@ -162,6 +162,166 @@
     }
    }
   },
+  "Strength": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "강도"
+     }
+    }
+   }
+  },
+  "Fineness": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "세세함"
+     }
+    }
+   }
+  },
+  "Threshold": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "임계값"
+     }
+    }
+   }
+  },
+  "Color Tone": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "색조"
+     }
+    }
+   }
+  },
+  "B&W Filter": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "흑백 필터"
+     }
+    }
+   }
+  },
+  "Toning": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "색조 효과"
+     }
+    }
+   }
+  },
+  "Yellow": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "노랑"
+     }
+    }
+   }
+  },
+  "Orange": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "주황"
+     }
+    }
+   }
+  },
+  "Red": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "빨강"
+     }
+    }
+   }
+  },
+  "Green": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "녹색"
+     }
+    }
+   }
+  },
+  "Sepia": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "세피아"
+     }
+    }
+   }
+  },
+  "Blue": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "청색"
+     }
+    }
+   }
+  },
+  "Purple": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "보라"
+     }
+    }
+   }
+  },
+  "Choose a black-and-white film to use these.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "흑백 필름을 고르면 사용할 수 있습니다."
+     }
+    }
+   }
+  },
+  "Calm contrast with fine sharpening that keeps small details, for landscapes.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "차분한 대비에 세밀한 선명화로 작은 디테일을 살려 풍경에 알맞습니다."
+     }
+    }
+   }
+  },
+  "Flat, low-contrast color that leaves room for your own edits.": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "대비를 낮춘 평평한 색감으로 직접 보정할 여지를 남깁니다."
+     }
+    }
+   }
+  },
   "Off": {
    "localizations": {
     "ko": {
