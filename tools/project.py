@@ -56,7 +56,7 @@ ext = target("FilmStarShare", "app-extension", "FilmStarShare.appex", ["ShareExt
 app = target("FilmStar", "application", "FilmStar.app", ["App", "Shared"],
     dict(shared, PRODUCT_BUNDLE_IDENTIFIER="com.addvalue.filmboard", INFOPLIST_FILE="Config/App-Info.plist",
          ASSETCATALOG_COMPILER_APPICON_NAME="AppIcon", ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME="AccentColor",
-         INFOPLIST_KEY_UILaunchScreen_Generation="YES", INFOPLIST_KEY_UIApplicationSceneManifest_Generation="YES",
+         INFOPLIST_KEY_UILaunchScreen_Generation="YES", INFOPLIST_KEY_NSCameraUsageDescription="FilmStar uses the camera only when you tap Take Photo, to shoot a photo to apply film looks to.", INFOPLIST_KEY_UIApplicationSceneManifest_Generation="YES",
          INFOPLIST_KEY_LSApplicationCategoryType="public.app-category.photography",
          INFOPLIST_KEY_UISupportedInterfaceOrientations="UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight",
          LD_RUNPATH_SEARCH_PATHS="$(inherited) @executable_path/Frameworks"), deps=[ext], embed=[ext])

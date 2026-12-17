@@ -17,6 +17,22 @@
      }
     }
    }
+  },
+  "NSCameraUsageDescription": {
+   "localizations": {
+    "en": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "FilmStar uses the camera only when you tap Take Photo, to shoot a photo to apply film looks to."
+     }
+    },
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진 촬영을 누를 때만 카메라를 사용해, 필름 효과를 적용할 사진을 찍습니다."
+     }
+    }
+   }
   }
  }
 }

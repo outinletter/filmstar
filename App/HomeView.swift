@@ -3,6 +3,7 @@ import SwiftUI
 struct HomeView: View {
     @State private var model = PhotoModel()
     @State private var picking = false
+    @State private var shooting = false
     @State private var showsAbout = false
     /// True while the chosen photo is fetched, which can take a while for iCloud photos.
     @State private var opening = false
@@ -23,6 +24,10 @@ struct HomeView: View {
                         Button("Choose Photo") { picking = true }
                             .buttonStyle(.borderedProminent)
                             .controlSize(.large)
+                        if CameraPicker.isAvailable {
+                            Button("Take Photo", systemImage: "camera") { shooting = true }
+                                .controlSize(.large)
+                        }
                     }
                 }
             }
@@ -40,6 +45,12 @@ struct HomeView: View {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("About", systemImage: "info.circle") { showsAbout = true }
                 }
+                if CameraPicker.isAvailable {
+                    ToolbarItem(placement: .primaryAction) {
+                        Button("Take Photo", systemImage: "camera") { shooting = true }
+                            .keyboardShortcut("t")
+                    }
+                }
                 ToolbarItem(placement: .primaryAction) {
                     Button("Choose Photo", systemImage: "photo.on.rectangle") { picking = true }
                         .keyboardShortcut("o")
@@ -52,6 +63,14 @@ struct HomeView: View {
             }
         }
         .sheet(isPresented: $showsAbout) { AboutView() }
+        .fullScreenCover(isPresented: $shooting) {
+            CameraPicker { data in
+                shooting = false
+                guard let data else { return }
+                Task { await model.load(data) }
+            }
+            .ignoresSafeArea()
+        }
         .sheet(isPresented: $picking) {
             PhotoPicker { provider in
                 picking = false

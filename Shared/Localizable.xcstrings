@@ -382,6 +382,16 @@
     }
    }
   },
+  "Take Photo": {
+   "localizations": {
+    "ko": {
+     "stringUnit": {
+      "state": "translated",
+      "value": "사진 촬영"
+     }
+    }
+   }
+  },
   "Done": {
    "localizations": {
     "ko": {
