@@ -92,7 +92,7 @@ struct ContactSheetView: View {
 
     private func sharpen() {
         // The share extension has much less memory than the app.
-        Task { await model.loadDetail(maxPixel: allowsRecipes ? 1200 : 800) }
+        Task { await model.loadDetail(maxPixel: allowsRecipes ? 1200 : 520) }
     }
 
     private static func optionTitle(_ count: Int) -> String {

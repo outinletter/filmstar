@@ -4,6 +4,11 @@ import ImageIO
 import UIKit
 import UniformTypeIdentifiers
 
+/// Share extensions are ended by the system at a much lower memory use than the app, so they work smaller.
+enum Runtime {
+    static let isExtension = Bundle.main.bundleURL.pathExtension == "appex"
+}
+
 enum PhotoError: LocalizedError, Equatable {
     case unreadable, renderFailed, saveDenied
 
@@ -18,7 +23,10 @@ enum PhotoError: LocalizedError, Equatable {
 
 actor FilmRenderer {
     static let shared = FilmRenderer()
-    private let context = CIContext(options: [.cacheIntermediates: false])
+    private let context = CIContext(options: Runtime.isExtension
+        // Eight bits per channel halves the working memory of every render.
+        ? [.cacheIntermediates: false, .workingFormat: NSNumber(value: CIFormat.RGBA8.rawValue)]
+        : [.cacheIntermediates: false])
     /// Building a lookup table is the slow part, so reuse them while the user scrolls through films.
     private var cubes: [String: Data] = [:]
 
@@ -41,7 +49,7 @@ actor FilmRenderer {
         let key = "\(film.rawValue) \(a.wbRed) \(a.wbBlue) \(a.colorChrome) \(a.chromeBlue) \(a.exposure) \(a.contrast) \(a.highlights) \(a.shadows) \(a.saturation) \(a.fade) \(a.tone) \(a.monoFilter) \(a.monoToning)"
         if let data = cubes[key] { return data }
         let data = ColorMath.cube(film: film, adjustments: a)
-        if cubes.count >= 32 { cubes.removeAll() }
+        if cubes.count >= (Runtime.isExtension ? 6 : 32) { cubes.removeAll() }
         cubes[key] = data
         return data
     }

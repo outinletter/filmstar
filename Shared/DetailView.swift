@@ -166,7 +166,7 @@ struct DetailView: View {
 
     private func prepare() async {
         do {
-            let large = try await FilmRenderer.shared.downsample(data, maxPixel: 2000)
+            let large = try await FilmRenderer.shared.downsample(data, maxPixel: Runtime.isExtension ? 1280 : 2000)
             input = large
             let small = try await FilmRenderer.shared.downsample(data, maxPixel: 160)
             for film in Self.films {
@@ -231,7 +231,8 @@ struct DetailView: View {
             ScrollViewReader { proxy in
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: 4) {
-                        ForEach(Tool.allCases.filter { allowsRecipes || $0 != .recipes }) { toolButton($0).id($0) }
+                        // Subject detection needs more memory than a share extension is given.
+                        ForEach(Tool.allCases.filter { (allowsRecipes || $0 != .recipes) && !(Runtime.isExtension && $0 == .bokeh) }) { toolButton($0).id($0) }
                     }
                     .padding(.horizontal, 8)
                 }

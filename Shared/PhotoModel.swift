@@ -23,7 +23,7 @@ final class PhotoModel {
         isLoading = true
         errorMessage = nil
         do {
-            let input = try await FilmRenderer.shared.downsample(data, maxPixel: 600)
+            let input = try await FilmRenderer.shared.downsample(data, maxPixel: Runtime.isExtension ? 420 : 600)
             guard current == generation else { return }
             self.data = data
             thumbnails = [:]
