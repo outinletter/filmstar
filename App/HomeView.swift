@@ -42,6 +42,12 @@ struct HomeView: View {
             .navigationTitle("FilmStar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                if model.data != nil || model.isLoading {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Cancel") { model.reset() }
+                            .keyboardShortcut(.cancelAction)
+                    }
+                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button("About", systemImage: "info.circle") { showsAbout = true }
                 }

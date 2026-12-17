@@ -60,6 +60,17 @@ final class PhotoModel {
     /// The overview shows only the film look, without extra edits.
     private static func overview(_ film: Film) -> Adjustments { Adjustments() }
 
+    /// Drops the current photo and returns to the start; a load still running is ignored.
+    func reset() {
+        generation += 1
+        data = nil
+        thumbnails = [:]
+        detailed = [:]
+        detailRequested = false
+        errorMessage = nil
+        isLoading = false
+    }
+
     func fail(_ error: Error) {
         isLoading = false
         errorMessage = error.localizedDescription
