@@ -12,7 +12,7 @@ struct HomeView: View {
         NavigationStack {
             Group {
                 if model.data != nil {
-                    ContactSheetView(model: model)
+                    ContactSheetView(model: model, onClose: { model.reset() })
                 } else if model.isLoading {
                     ProgressView("Opening photo…")
                 } else {
@@ -42,7 +42,8 @@ struct HomeView: View {
             .navigationTitle("FilmStar")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                if model.data != nil || model.isLoading {
+                // With a photo open, the close button sits beside the grid button.
+                if model.data == nil && model.isLoading {
                     ToolbarItem(placement: .cancellationAction) {
                         Button("Cancel", systemImage: "xmark") { model.reset() }
                             .labelStyle(.iconOnly)

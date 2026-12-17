@@ -5,6 +5,8 @@ struct ContactSheetView: View {
     let model: PhotoModel
     var allowsRecipes = true
     var exportMaxPixel = 8000
+    /// Shows a close button beside the grid button when set.
+    var onClose: (() -> Void)?
     @State private var selected: Film?
     /// 0 fits all film photos on one screen; 1...3 is a column count chosen by the user.
     @AppStorage("gridColumns") private var columns = 0
@@ -53,8 +55,17 @@ struct ContactSheetView: View {
         }
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
-                GridMenuButton(columns: $columns,
-                               titles: (0...Self.columnRange.upperBound).map(Self.optionTitle))
+                // One item without extra gaps; each control keeps a 44pt touch area.
+                HStack(spacing: 0) {
+                    GridMenuButton(columns: $columns,
+                                   titles: (0...Self.columnRange.upperBound).map(Self.optionTitle))
+                    if let onClose {
+                        Button("Cancel", systemImage: "xmark", action: onClose)
+                            .labelStyle(.iconOnly)
+                            .keyboardShortcut(.cancelAction)
+                            .frame(minWidth: 44, minHeight: 44)
+                    }
+                }
             }
         }
         .background {
